@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>والپرکوپ — Wallperkop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F1F8; --surface:#FFFFFF; --surface-2:#EAE7F3; --ink:#17142B; --ink-2:#5B5775; --line:#D9D5E8;
+  --accent:#3B3EF2; --accent-ink:#FFFFFF; --accent-soft:#E3E3FD; --frame:#1D1A33;
+  --good:#0B8577; --good-soft:#D6F2EE; --warn:#935500; --warn-soft:#FBEBCF; --bad:#C62848; --bad-soft:#FADCE3;
+  --shadow:0 28px 60px -24px rgba(23,20,43,.4);
+  --display:Optima,Candara,"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --dir:1; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#100E1F; --surface:#1A1730; --surface-2:#241F40; --ink:#EEEBFA; --ink-2:#A29DC2; --line:#332E57;
+    --accent:#8A8CFF; --accent-ink:#0E0C1E; --accent-soft:#2B2A66; --frame:#3A3566;
+    --good:#4AD6C2; --good-soft:#103A36; --warn:#F2B14D; --warn-soft:#3F2D0C; --bad:#FF7A93; --bad-soft:#431826;
+    --shadow:0 28px 60px -24px rgba(0,0,0,.7); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#100E1F; --surface:#1A1730; --surface-2:#241F40; --ink:#EEEBFA; --ink-2:#A29DC2; --line:#332E57;
+  --accent:#8A8CFF; --accent-ink:#0E0C1E; --accent-soft:#2B2A66; --frame:#3A3566;
+  --good:#4AD6C2; --good-soft:#103A36; --warn:#F2B14D; --warn-soft:#3F2D0C; --bad:#FF7A93; --bad-soft:#431826;
+  --shadow:0 28px 60px -24px rgba(0,0,0,.7); color-scheme:dark;
+}
+:root[dir="rtl"]{--dir:-1}
+:root[lang="fa"]{
+  --display:"Vazirmatn",Tahoma,"Segoe UI",system-ui,sans-serif;
+  --body:"Vazirmatn",Tahoma,"Segoe UI",system-ui,sans-serif;
+}
+:root[lang="fa"] *{letter-spacing:0!important}
+*{box-sizing:border-box}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+:root[lang="fa"] body{line-height:1.8}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.015em;line-height:1.15;margin:0;font-weight:700}
+:root[lang="fa"] h1,:root[lang="fa"] h2,:root[lang="fa"] h3{line-height:1.4}
+h2{font-size:1.75rem}h3{font-size:1.15rem}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{display:block}
+bdi{unicode-bidi:isolate}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.muted{color:var(--ink-2)}
+.pad{padding:20px}
+.r{text-align:end}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:.62rem 1.05rem;border-radius:10px;border:1px solid transparent;font-weight:600;background:var(--surface-2);transition:background .15s,border-color .15s}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:not(:disabled):hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;border-color:var(--line)}
+.btn-ghost:not(:disabled):hover{background:var(--surface-2)}
+.btn-danger{background:var(--bad);color:#fff}
+.btn-sm{padding:.4rem .75rem;font-size:.875rem;border-radius:8px}
+.btn-lg{padding:.85rem 1.4rem;font-size:1.02rem}
+.icon-btn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:transparent}
+.icon-btn:hover{background:var(--surface-2)}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:-.02em}
+.nav{display:flex;gap:4px}
+.nav button{background:none;border:0;padding:.45rem .8rem;border-radius:8px;font-weight:600;color:var(--ink-2)}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}
+.nav button.on{color:var(--ink);background:var(--accent-soft)}
+.top-right{margin-inline-start:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.meter{font-size:.85rem;color:var(--ink-2);padding:.3rem .7rem;border:1px dashed var(--line);border-radius:99px}
+.chip-btn{display:inline-flex;align-items:center;gap:7px;padding:.38rem .8rem;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:.9rem}
+.who{font-weight:600;font-size:.9rem}
+
+.hero{padding:52px 0 36px}
+.hero-in{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
+h1{font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.04;letter-spacing:-.025em;max-width:11ch}
+:root[lang="fa"] h1{max-width:15ch;line-height:1.3;font-size:clamp(2.1rem,4.8vw,3.6rem)}
+.lead{font-size:1.15rem;color:var(--ink-2);max-width:46ch;margin:20px 0 26px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.fine{font-size:.9rem;color:var(--ink-2);margin-top:20px}
+.devices{position:relative;height:410px}
+.devices button{border:0;padding:0;background:none}
+.laptop{position:absolute;inset-inline-end:0;top:24px;width:90%}
+.laptop .screen{aspect-ratio:16/10;border:9px solid var(--frame);border-radius:14px 14px 3px 3px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow)}
+.laptop::after{content:"";display:block;height:12px;width:110%;margin-inline-start:-5%;background:var(--frame);border-radius:0 0 16px 16px}
+.screen img,.phone img{width:100%;height:100%;object-fit:cover}
+.phone{position:absolute;inset-inline-start:0;bottom:0;width:31%;z-index:2}
+.phone .screen{aspect-ratio:9/19;border:7px solid var(--frame);border-radius:28px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.laptop{animation:rise .7s .05s both cubic-bezier(.2,.7,.2,1)}
+.phone{animation:rise .7s .22s both cubic-bezier(.2,.7,.2,1)}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin:12px 0 10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:.38rem .9rem;border-radius:99px;border:1px solid var(--line);background:transparent;font-size:.9rem;font-weight:600;color:var(--ink-2)}
+.chip:hover{background:var(--surface-2)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools input,.tools select,.field input,.field select,.field textarea,.plain-input{padding:.55rem .8rem;border-radius:9px;border:1px solid var(--line);background:var(--surface);min-width:0}
+.tools input{width:260px}
+.count{font-size:.9rem;color:var(--ink-2);margin:6px 0 16px}
+.masonry{columns:4 230px;column-gap:16px}
+.card{position:relative;display:block;width:100%;margin:0 0 16px;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--surface-2);break-inside:avoid;text-align:start}
+.card img{width:100%;height:auto;transition:filter .2s}
+.card:hover img{filter:brightness(1.07) saturate(1.05)}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;display:flex;flex-direction:column;color:#fff;background:linear-gradient(transparent,rgba(10,8,24,.72))}
+.cap b{font-size:.95rem}.cap small{opacity:.8}
+.tier{position:absolute;top:10px;inset-inline-start:10px;display:inline-flex;gap:5px;align-items:center;padding:.18rem .55rem;border-radius:99px;font-size:.75rem;font-weight:700;background:rgba(14,12,30,.74);color:#fff;backdrop-filter:blur(6px)}
+.tier.t2{background:#3B3EF2}.tier.t3{background:#FF7A59;color:#2A0F05}
+.empty{padding:60px 20px;text-align:center;border:1px dashed var(--line);border-radius:16px}
+.empty p{color:var(--ink-2);margin:6px 0 14px}
+
+.page{padding:44px 0 70px}
+.page-head{max-width:62ch;margin-bottom:28px}
+.page-head p{color:var(--ink-2);margin-top:10px}
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.plan{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.plan.current{border:2px solid var(--accent)}
+.plan .price{font-family:var(--display);font-size:1.8rem;font-weight:700;letter-spacing:-.02em}
+.plan .per{font-size:.9rem;color:var(--ink-2)}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.95rem;flex:1}
+.feat li{padding-inline-start:24px;position:relative}
+.feat li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:10px;height:6px;border-left:2px solid var(--good);border-bottom:2px solid var(--good);transform:rotate(-45deg)}
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:40px}
+.faq p{color:var(--ink-2);margin-top:6px;font-size:.95rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.panel-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start}
+.balance{font-family:var(--display);font-size:3rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.stack{display:grid;gap:14px}
+.field{display:grid;gap:5px;font-size:.9rem;font-weight:600}
+.field input,.field select,.field textarea{font-weight:400;width:100%}
+.field small{font-weight:400;color:var(--ink-2)}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.check{display:flex;gap:10px;align-items:center;font-weight:500;font-size:.95rem}
+.check input{accent-color:var(--accent);width:18px;height:18px}
+.preview{border-radius:12px;overflow:hidden;background:var(--surface-2);min-height:120px;display:grid;place-items:center;color:var(--ink-2);font-size:.9rem}
+.preview img{max-height:260px;width:auto;max-width:100%}
+
+.badge{display:inline-flex;align-items:center;gap:5px;padding:.12rem .6rem;border-radius:99px;font-size:.78rem;font-weight:700;background:var(--surface-2);color:var(--ink-2)}
+.badge.good{background:var(--good-soft);color:var(--good)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.badge.acc{background:var(--accent-soft);color:var(--accent)}
+.note{padding:.7rem .9rem;border-radius:10px;background:var(--accent-soft);font-size:.92rem}
+.note.warn{background:var(--warn-soft);color:var(--warn)}
+.note.bad{background:var(--bad-soft);color:var(--bad)}
+.err{padding:.6rem .85rem;border-radius:10px;background:var(--bad-soft);color:var(--bad);font-size:.92rem}
+.hint{font-size:.85rem;color:var(--ink-2);margin-top:14px}
+
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th{text-align:start;font-weight:600;color:var(--ink-2);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .r{text-align:end}
+.pos{color:var(--good);font-weight:700}.neg{color:var(--bad);font-weight:700}
+.thumb{width:64px;border-radius:8px;object-fit:cover}
+
+.scrim{position:fixed;inset:0;background:rgba(14,12,30,.62);display:grid;place-items:center;padding:16px;z-index:50}
+.dialog{position:relative;background:var(--surface);color:var(--ink);border-radius:20px;box-shadow:var(--shadow);width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:28px;outline:none}
+.dialog.wide{width:min(980px,100%)}
+.dlg-x{position:absolute;top:14px;inset-inline-end:14px}
+.dialog h2{margin-inline-end:44px;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:16px}
+.seg button{border:0;background:none;padding:.35rem .9rem;border-radius:7px;font-weight:600;color:var(--ink-2)}
+.seg .on{background:var(--ink);color:var(--bg)}
+.wpm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.9fr);gap:28px}
+.wpm .view{border-radius:12px;background:var(--surface-2);display:grid;place-items:center;padding:8px}
+.wpm .view img{max-height:68vh;width:auto;max-width:100%;border-radius:8px}
+.kv{display:grid;gap:0;margin:16px 0}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.kv dt{color:var(--ink-2)}.kv dd{margin:0;font-weight:600;text-align:end}
+.sec{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.sec h3{margin-bottom:10px;font-size:1rem}
+.inline{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.inline .field{flex:1;min-width:120px}
+
+.admin{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{background:var(--surface);border-inline-end:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow:auto}
+.side .brand{margin:0 8px 18px;font-size:1.15rem}
+.side button.nv{display:flex;justify-content:space-between;align-items:center;text-align:start;border:0;background:none;padding:.6rem .8rem;border-radius:10px;font-weight:600;color:var(--ink-2)}
+.side button.nv:hover{background:var(--surface-2);color:var(--ink)}
+.side button.nv.on{background:var(--accent-soft);color:var(--ink)}
+.side .spacer{flex:1}
+.admin-main{padding:36px clamp(18px,4vw,48px) 70px;display:grid;gap:22px;align-content:start;max-width:1100px}
+.admin-main>header p{color:var(--ink-2);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0}
+.stats div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stats dt{font-size:.85rem;color:var(--ink-2)}
+.stats dd{margin:4px 0 0;font-family:var(--display);font-size:1.8rem;font-weight:700}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:90px 1fr 36px;gap:10px;align-items:center;font-size:.9rem}
+.bar i{display:block;height:10px;border-radius:99px;background:var(--accent)}
+.qcard{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.qcard img{width:100%;border-radius:10px;max-height:190px;object-fit:cover}
+.qcard h3{margin-bottom:4px}
+.qcard .acts{display:grid;gap:8px;min-width:150px}
+.switch-row{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.switch-row:last-child{border-bottom:0}
+.switch-row small{display:block;color:var(--ink-2);font-weight:400}
+input[type=checkbox][role=switch]{appearance:none;-webkit-appearance:none;width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;transition:background .15s;border:0;margin:0}
+input[role=switch]::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+input[role=switch]:checked{background:var(--accent)}
+input[role=switch]:checked::after{transform:translateX(calc(18px * var(--dir)))}
+.login-card{max-width:400px;margin:12vh auto;padding:0 16px}
+
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--ink-2);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer button{background:none;border:0;color:var(--ink-2);text-decoration:underline;padding:0}
+#toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:grid;gap:8px;z-index:80;width:min(440px,calc(100% - 24px))}
+.toast{padding:.75rem 1rem;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:.92rem;box-shadow:var(--shadow)}
+.toast.err{background:var(--bad);color:#fff}
+
+@media (max-width:900px){
+  .hero-in,.two,.wpm{grid-template-columns:1fr}
+  .devices{height:330px}
+  .admin{grid-template-columns:1fr}
+  .side{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:12px;align-items:center}
+  .side .brand{margin:0 10px 0 4px}
+  .side button.nv{white-space:nowrap}
+  .side .spacer{display:none}
+  .qcard{grid-template-columns:110px 1fr}
+  .qcard .acts{grid-column:1/-1;grid-template-columns:1fr 1fr}
+  .tools input{width:100%}
+  .tools{width:100%}
+  .meter{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .laptop,.phone{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toasts" aria-live="polite"></div>
+<noscript>This site needs JavaScript. / این سایت به جاوااسکریپت نیاز دارد.</noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+'use strict';
+
+const SUPABASE_URL='https://rgelopjdymqusrknbrwd.supabase.co';
+const SUPABASE_KEY='sb_publishable_zDQDAJ_Q7qrHFLi9tG_ofQ_J5IGrVyx';
+const sb=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+
+/* ================= helpers ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const DAY=864e5;
+const EDGES=[1280,1920,2560,3840,5120];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;};
+const rng=seed=>{let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};};
+const hexRGB=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));};
+const hexA=(h,a)=>{const[r,g,b]=hexRGB(h);return`rgba(${r},${g},${b},${a})`;};
+const mix=(a,b,t)=>{const A=hexRGB(a),B=hexRGB(b);return`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')})`;};
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+/* ---- language ---- */
+const isFa=()=>state.lang==='fa';
+const t=(en,fa)=>state.lang==='fa'?fa:en;
+const loc=()=>isFa()?'fa-IR':'en-US';
+const num=n=>Number(n).toLocaleString(loc());
+const raw=n=>Number(n).toLocaleString(loc(),{useGrouping:false});
+const fmt=ts=>new Date(ts).toLocaleDateString(loc(),{year:'numeric',month:'short',day:'numeric'});
+const ltr=s=>`<bdi dir="ltr">${esc(s)}</bdi>`;
+
+/* ---- icons ---- */
+const ico={
+  lock:'<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg>',
+  wallet:'<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="15" height="11" rx="2.5"/><path d="M14.5 5V4a1.5 1.5 0 0 0-1.5-1.5H5A2.5 2.5 0 0 0 2.5 5"/><circle cx="13.5" cy="10.5" r="1" fill="currentColor"/></svg>',
+  download:'<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-4-4m4 4 4-4M3.5 16.5h13"/></svg>',
+  close:'<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m5 5 10 10M15 5 5 15"/></svg>',
+  theme:'<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor"/></svg>',
+  logo:'<svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="11" height="15" rx="3" fill="var(--accent)"/><rect x="15" y="2" width="11" height="9" rx="3" fill="#FF7A59"/><rect x="2" y="19" width="11" height="7" rx="3" fill="#12B5A6"/><rect x="15" y="13" width="11" height="13" rx="3" fill="var(--ink)"/></svg>'
+};
+const brandName=()=>t('Wallperkop','والپرکوپ');
+
+/* ================= wallpaper painter ================= */
+const PAL={
+  dusk:['#1b1140','#5b3df5','#f06bb0','#ffb38a','#2a1f6b'],
+  lagoon:['#052a3a','#0e7c86','#35d0ba','#b6f2dd','#0b4f63'],
+  ember:['#2b0a12','#9c1f2e','#ff6a3d','#ffd08a','#5c1021'],
+  moss:['#0f2218','#2f6b3f','#8fc27a','#e7f0b8','#1d4a2b'],
+  ink:['#0d0d1a','#2c2c54','#706fd3','#aaa6ff','#14142b'],
+  sand:['#3a2a22','#c98b5a','#f0c38e','#fbe8c8','#8a5a3b'],
+  glacier:['#0b1e33','#2d6fa8','#8cc8f0','#eaf6ff','#17426b'],
+  orchid:['#2a0f3a','#8e2de2','#e86ad0','#ffc2ee','#4a1470'],
+  mono:['#121212','#3a3a3a','#8c8c8c','#e4e4e4','#222222'],
+  citrus:['#12330f','#4aa31f','#c9e43a','#fff3a1','#2a6a14'],
+  rose:['#3b0f24','#c2336b','#ff8fb1','#ffe0e8','#7b1e45'],
+  cobalt:['#071540','#1f3fd1','#4aa3ff','#d0ecff','#102a8a']
+};
+const PAINT={
+  mesh(c,w,h,P,r,m){
+    c.fillStyle=P[0];c.fillRect(0,0,w,h);
+    for(let i=0;i<6;i++){
+      const x=r()*w,y=r()*h,rad=m*(.35+r()*.4),col=P[1+i%4],g=c.createRadialGradient(x,y,0,x,y,rad);
+      g.addColorStop(0,hexA(col,.95));g.addColorStop(1,hexA(col,0));c.fillStyle=g;c.fillRect(0,0,w,h);
+    }
+  },
+  waves(c,w,h,P,r,m){
+    const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,P[3]);g.addColorStop(.55,P[2]);g.addColorStop(1,P[1]);
+    c.fillStyle=g;c.fillRect(0,0,w,h);
+    const n=7,step=Math.max(2,w/220);
+    for(let i=0;i<n;i++){
+      const base=h*(.3+.68*i/n),amp=h*(.03+r()*.05),fr=(1+r()*2.5)*Math.PI*2/w,ph=r()*6.28;
+      c.beginPath();c.moveTo(0,h);
+      for(let x=0;x<=w+step;x+=step)c.lineTo(x,base+amp*Math.sin(x*fr+ph)+amp*.5*Math.sin(x*fr*2.3+ph*1.7));
+      c.lineTo(w,h);c.closePath();
+      c.fillStyle=i<n-2?hexA(P[4],.16+.5*i/n):hexA(P[0],.55+.2*(i-n+3));c.fill();
+    }
+  },
+  orbs(c,w,h,P,r,m){
+    const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,P[0]);g.addColorStop(1,P[4]);c.fillStyle=g;c.fillRect(0,0,w,h);
+    for(let i=0;i<22;i++){
+      const x=r()*w,y=r()*h,rad=m*(.02+r()*.12),col=P[1+Math.floor(r()*3)],gr=c.createRadialGradient(x,y,0,x,y,rad);
+      gr.addColorStop(0,hexA(col,.9));gr.addColorStop(.35,hexA(col,.35));gr.addColorStop(1,hexA(col,0));
+      c.fillStyle=gr;c.beginPath();c.arc(x,y,rad,0,7);c.fill();
+    }
+    c.fillStyle=hexA(P[3],.8);
+    for(let i=0;i<46;i++){c.beginPath();c.arc(r()*w,r()*h,m*.0022*(1+r()*1.5),0,7);c.fill();}
+  },
+  dunes(c,w,h,P,r,m){
+    const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,P[1]);g.addColorStop(.5,P[2]);g.addColorStop(.75,P[3]);g.addColorStop(1,P[3]);
+    c.fillStyle=g;c.fillRect(0,0,w,h);
+    const sx=w*(.25+r()*.5),sy=h*(.3+r()*.15),sr=m*.09,sg=c.createRadialGradient(sx,sy,sr*.2,sx,sy,sr*3);
+    sg.addColorStop(0,hexA(P[3],.95));sg.addColorStop(.3,hexA(P[3],.35));sg.addColorStop(1,hexA(P[3],0));
+    c.fillStyle=sg;c.fillRect(0,0,w,h);c.fillStyle=P[3];c.beginPath();c.arc(sx,sy,sr,0,7);c.fill();
+    const n=5,step=Math.max(2,w/220);
+    for(let i=0;i<n;i++){
+      const base=h*(.52+.1*i),amp=h*(.05+r()*.04),ph=r()*6.28,fr=(.8+r()*1.2)*Math.PI*2/w;
+      c.beginPath();c.moveTo(0,h);
+      for(let x=0;x<=w+step;x+=step)c.lineTo(x,base+amp*Math.sin(x*fr+ph)+amp*.4*Math.sin(x*fr*2.1+ph*2));
+      c.lineTo(w,h);c.closePath();c.fillStyle=mix(P[2],P[0],.1+.85*i/(n-1));c.fill();
+    }
+  },
+  topo(c,w,h,P,r,m){
+    c.fillStyle=P[0];c.fillRect(0,0,w,h);c.lineWidth=Math.max(1,m*.0016);
+    for(let ci=0;ci<3;ci++){
+      const cx=r()*w,cy=r()*h,ph=[r()*6.28,r()*6.28,r()*6.28];
+      for(let k=1;k<=26;k++){
+        const base=k*m*.022;c.strokeStyle=hexA(P[1+ci%3],.15+.55*(1-k/28));c.beginPath();
+        for(let a=0;a<=100;a++){
+          const tt=a/100*Math.PI*2,rad=base*(1+.18*Math.sin(3*tt+ph[0]+k*.05)+.1*Math.sin(5*tt+ph[1])+.06*Math.sin(2*tt+ph[2]));
+          const x=cx+Math.cos(tt)*rad,y=cy+Math.sin(tt)*rad;a?c.lineTo(x,y):c.moveTo(x,y);
+        }
+        c.closePath();c.stroke();
+      }
+    }
+  },
+  grid(c,w,h,P,r,m){
+    const hor=h*(w>h?.56:.6);
+    let g=c.createLinearGradient(0,0,0,hor);g.addColorStop(0,P[0]);g.addColorStop(.7,P[1]);g.addColorStop(1,P[2]);
+    c.fillStyle=g;c.fillRect(0,0,w,hor);c.fillStyle=P[4];c.fillRect(0,hor,w,h-hor);
+    const sx=w/2,sr=m*.15,sy=hor-sr*.8;
+    c.save();c.beginPath();c.rect(0,0,w,hor);c.clip();
+    const glow=c.createRadialGradient(sx,sy,sr*.4,sx,sy,sr*2.6);glow.addColorStop(0,hexA(P[3],.55));glow.addColorStop(1,hexA(P[3],0));
+    c.fillStyle=glow;c.fillRect(0,0,w,hor);
+    const sg=c.createLinearGradient(0,sy-sr,0,sy+sr);sg.addColorStop(0,P[3]);sg.addColorStop(1,P[2]);
+    c.fillStyle=sg;c.beginPath();c.arc(sx,sy,sr,0,7);c.fill();c.restore();
+    c.lineWidth=Math.max(1,m*.0018);c.strokeStyle=hexA(P[3],.6);
+    for(let i=-14;i<=14;i++){c.beginPath();c.moveTo(sx+i*w*.012,hor);c.lineTo(sx+i*w*.16,h);c.stroke();}
+    for(let k=1;k<=14;k++){const y=hor+(h-hor)*Math.pow(k/14,2.2);c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();}
+    c.strokeStyle=hexA(P[3],.9);c.beginPath();c.moveTo(0,hor);c.lineTo(w,hor);c.stroke();
+  },
+  rings(c,w,h,P,r,m){
+    const cx=w*(.3+r()*.4),cy=h*(.3+r()*.4),g=c.createRadialGradient(cx,cy,0,cx,cy,m);
+    g.addColorStop(0,P[4]);g.addColorStop(1,P[0]);c.fillStyle=g;c.fillRect(0,0,w,h);
+    for(let k=1;k<=14;k++){
+      c.lineWidth=m*(.004+.012*r());c.strokeStyle=hexA(P[1+k%4],.6);
+      c.beginPath();c.arc(cx+k*m*.004,cy-k*m*.002,m*.05*k,0,7);c.stroke();
+    }
+    c.fillStyle=P[3];c.beginPath();c.arc(cx,cy,m*.035,0,7);c.fill();
+  },
+  stripes(c,w,h,P,r,m){
+    c.fillStyle=P[0];c.fillRect(0,0,w,h);c.save();c.translate(w/2,h/2);c.rotate(-.5+r()*.3);
+    const n=9,bw=m*.22;
+    for(let i=0;i<n;i++){
+      const x=-m+i*(m*2/n),col=P[1+i%4],g=c.createLinearGradient(x,0,x+bw,0);
+      g.addColorStop(0,hexA(col,0));g.addColorStop(.5,hexA(col,.88));g.addColorStop(1,hexA(col,0));
+      c.fillStyle=g;c.fillRect(x,-m,bw*(.6+r()*.8),m*2);
+    }
+    c.restore();
+  }
+};
+function paint(c,w,h,wp){
+  const m=Math.max(w,h);
+  PAINT[wp.style](c,w,h,PAL[wp.pal],rng(wp.seed),m);
+  const v=c.createRadialGradient(w/2,h/2,m*.35,w/2,h/2,m*.85);
+  v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.26)');c.fillStyle=v;c.fillRect(0,0,w,h);
+}
+const dims=(aspect,L)=>aspect>=1?{w:L,h:Math.round(L/aspect)}:{w:Math.round(L*aspect),h:L};
+const thumbCache={};
+function thumb(wp){
+  if(wp.src)return wp.src;
+  if(thumbCache[wp.id])return thumbCache[wp.id];
+  const d=dims(wp.aspect,520),cv=document.createElement('canvas');
+  cv.width=d.w;cv.height=d.h;paint(cv.getContext('2d'),d.w,d.h,wp);
+  return thumbCache[wp.id]=cv.toDataURL('image/jpeg',.84);
+}
+function renderFull(wp,edge,watermark){
+  return new Promise((res,rej)=>{
+    const d=dims(wp.aspect,edge),cv=document.createElement('canvas');cv.width=d.w;cv.height=d.h;
+    const c=cv.getContext('2d');
+    const done=()=>{
+      if(watermark){const fs=Math.max(14,d.w*.017);c.font=`600 ${fs}px system-ui,sans-serif`;c.textAlign='right';c.fillStyle='rgba(255,255,255,.72)';c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=fs*.3;c.fillText('Wallperkop · Free plan',d.w-fs,d.h-fs);}
+      cv.toBlob(b=>b?res({blob:b,w:d.w,h:d.h}):rej(new Error('blob')),'image/png');
+    };
+    if(wp.src){
+      const im=new Image();
+      im.onload=()=>{const s=Math.max(d.w/im.naturalWidth,d.h/im.naturalHeight),dw=im.naturalWidth*s,dh=im.naturalHeight*s;c.drawImage(im,(d.w-dw)/2,(d.h-dh)/2,dw,dh);done();};
+      im.onerror=()=>rej(new Error('img'));im.src=wp.src;
+    }else{paint(c,d.w,d.h,wp);done();}
+  });
+}
+
+/* ================= state ================= */
+const DEFAULT_SETTINGS={guestDownloads:false,registrationOpen:true,submissionsOpen:true,signupBonus:50,approvalReward:25};
+const state={
+  lang:'fa',route:'home',adminSection:'overview',session:null,admin:false,modal:null,adminError:'',
+  filters:{q:'',cat:'All',orient:'any',sort:'new'},
+  adminUserQ:'',adminWpFilter:'all',ledgerType:'all',
+  settings:Object.assign({},DEFAULT_SETTINGS),
+  plans:{free:{id:'free',name:'Free',nameFa:'رایگان',rank:0,price:0,days:0,daily:3,edge:1920,watermark:true,priority:false,active:true}},
+  users:[],ledger:[],usage:{},wallpapers:[]
+};
+
+/* ================= preferences (this browser only) ================= */
+const PREF='wallperkop:prefs';
+const store=(()=>{try{const s=window.localStorage;s.setItem('__w','1');s.removeItem('__w');return s;}catch(e){return null;}})();
+function save(){}
+function savePrefs(){if(!store)return;try{store.setItem(PREF,JSON.stringify({lang:state.lang,theme:document.documentElement.dataset.theme||null}));}catch(e){}}
+function loadPrefs(){
+  if(!store)return;
+  try{const p=JSON.parse(store.getItem(PREF)||'null');if(p){if(p.lang==='fa'||p.lang==='en')state.lang=p.lang;if(p.theme)document.documentElement.dataset.theme=p.theme;}}catch(e){}
+}
+
+/* ================= server ================= */
+const must=async q=>{const r=await q;if(r.error)throw r.error;return r.data;};
+const utcStart=()=>today()+'T00:00:00Z';
+async function reload(){
+  const {data:{session}}=await sb.auth.getSession();
+  const me=session?session.user:null;
+  const [plans,settings,wps]=await Promise.all([
+    must(sb.from('plans').select('*').order('rank')),
+    must(sb.from('settings').select('*').single()),
+    must(sb.from('wallpapers').select('*').order('created',{ascending:false}))
+  ]);
+  let profiles=[],ledgerRows=[],dls=[];
+  if(me)[profiles,ledgerRows,dls]=await Promise.all([
+    must(sb.from('profiles').select('*')),
+    must(sb.from('ledger').select('*').order('ts',{ascending:false}).limit(500)),
+    must(sb.from('downloads').select('user_id').gte('ts',utcStart()))
+  ]);
+  state.plans={};
+  plans.forEach(p=>state.plans[p.id]=Object.assign({},p,{nameFa:p.name_fa}));
+  state.settings={guestDownloads:false,registrationOpen:settings.registration_open,submissionsOpen:settings.submissions_open,signupBonus:settings.signup_bonus,approvalReward:settings.approval_reward};
+  state.users=profiles.map(p=>({id:p.id,name:p.name,email:me&&p.id===me.id?me.email:'ID: '+p.id.slice(0,8),status:p.status,balance:p.balance,frozen:p.frozen,
+    sub:p.plan_id?{planId:p.plan_id,expires:Date.parse(p.plan_expires)}:null,can:{download:p.can_download,submit:p.can_submit},joined:Date.parse(p.joined),isAdmin:p.is_admin}));
+  state.wallpapers=wps.map(w=>({id:w.id,title:w.title,tf:'',cat:w.cat,orient:w.orient,aspect:w.aspect,nat:w.nat,tags:w.tags||[],
+    src:sb.storage.from('previews').getPublicUrl(w.preview_path).data.publicUrl,filePath:w.file_path,previewPath:w.preview_path,
+    minTier:w.min_tier,status:w.status,reason:w.reason,hidden:w.hidden,downloads:w.downloads,created:Date.parse(w.created),
+    authorId:w.author_id,author:w.author_name||'—'}));
+  state.ledger=ledgerRows.map(l=>{
+    const e={id:l.id,userId:l.user_id,ts:Date.parse(l.ts),type:l.type,amount:l.amount,after:l.after,note:l.note};
+    if(l.type==='bonus')e.nk='welcome';
+    if(l.type==='purchase'){e.nk='plan';e.nv={plan:l.note,days:(state.plans[l.note]||{}).days};}
+    if(l.type==='reward'){e.nk='reward';e.nv={title:l.note};}
+    return e;
+  });
+  state.usage={};
+  dls.forEach(d=>{const k=d.user_id+':'+today();state.usage[k]=(state.usage[k]||0)+1;});
+  state.session=me&&state.users.some(u=>u.id===me.id)?me.id:null;
+  const mine=state.users.find(u=>u.id===state.session);
+  state.admin=!!(mine&&mine.isAdmin&&mine.status==='active');
+}
+function errText(e){
+  const m=String(e&&e.message||'');
+  const map=[
+    [/Invalid login/i,t('Email or password is incorrect.','ایمیل یا رمز عبور درست نیست.')],
+    [/not confirmed/i,t('Confirm your email first, then sign in.','ابتدا ایمیل خود را تأیید کنید، سپس وارد شوید.')],
+    [/already registered/i,t('That email already has an account.','برای این ایمیل قبلاً حساب ساخته شده است.')],
+    [/rate limit/i,t('Too many attempts. Try again later.','تلاش بیش از حد. کمی بعد دوباره امتحان کنید.')],
+    [/not enough credits/i,t('Not enough credits.','اعتبار کافی نیست.')],
+    [/permission denied/i,t('Database access is missing. Run the fix SQL file.','دسترسی پایگاه داده تنظیم نشده است. فایل SQL تکمیلی را اجرا کنید.')],
+    [/^limit$/,whyMsg('limit')],[/^blocked$/,whyMsg('blocked')],
+    [/^tier$/,t('Your plan does not include this wallpaper.','پلن شما این والپیپر را شامل نمی‌شود.')]
+  ];
+  const hit=map.find(([r])=>r.test(m));
+  return hit?hit[1]:t('Server error: ','خطای سرور: ')+m;
+}
+let busy=false;
+async function act(fn,okMsg){
+  if(busy)return false;busy=true;let ok=false;
+  try{await fn();ok=true;}catch(e){toastRaw(errText(e),'err');}
+  try{await reload();}catch(e){toastRaw(errText(e),'err');}
+  busy=false;
+  if(state.modal&&((state.modal.type==='user'&&!uById(state.modal.id))||(state.modal.type==='wp'&&!wp(state.modal.id))))state.modal=null;
+  render();renderModal(false);
+  if(ok&&okMsg)toastRaw(okMsg);
+  return ok;
+}
+function closeAfter(){state.modal=null;renderModal();}
+const profileSet=(id,patch,msg)=>act(()=>must(sb.from('profiles').update(patch).eq('id',id)),msg);
+const wpSet=(id,patch,msg)=>act(()=>must(sb.from('wallpapers').update(patch).eq('id',id)),msg);
+function makePreview(file){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{const k=Math.min(1,720/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas');
+      cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+      URL.revokeObjectURL(url);cv.toBlob(b=>b?res(b):rej(new Error('preview')),'image/jpeg',.82);};
+    im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('image'));};im.src=url;
+  });
+}
+
+/* ================= domain ================= */
+const user=()=>state.users.find(u=>u.id===state.session)||null;
+const uById=id=>state.users.find(u=>u.id===id);
+const wp=id=>state.wallpapers.find(w=>w.id===id);
+const subActive=u=>!!(u&&u.sub&&u.sub.expires>Date.now());
+const planOf=u=>subActive(u)?state.plans[u.sub.planId]:state.plans.free;
+const planByRank=i=>Object.values(state.plans).find(p=>p.rank===i);
+const pname=p=>isFa()?(p.nameFa||p.name):p.name;
+const tierName=i=>{const p=planByRank(i);return p?pname(p):String(i);};
+const uname=u=>isFa()&&u.nameFa?u.nameFa:u.name;
+const wtitle=w=>isFa()&&w.tf?w.tf:w.title;
+const wauthor=w=>{const u=w.authorId&&uById(w.authorId);if(u)return uname(u);return isFa()&&w.authorFa?w.authorFa:w.author;};
+const wreason=w=>isFa()&&w.reasonFa?w.reasonFa:w.reason;
+const CAT_FA={Abstract:'انتزاعی',Dark:'تیره',Gradient:'گرادیان',Landscape:'منظره',Minimal:'مینیمال',Retro:'رترو',Nature:'طبیعت',Space:'فضا'};
+const cname=c=>isFa()&&CAT_FA[c]?CAT_FA[c]:c;
+const oname=o=>({landscape:t('Landscape','افقی'),portrait:t('Portrait','عمودی'),square:t('Square','مربع')})[o];
+const today=()=>new Date().toISOString().slice(0,10);
+const ukey=u=>(u?u.id:'guest')+':'+today();
+const used=u=>state.usage[ukey(u)]||0;
+const remaining=(u,p)=>p.daily===0?Infinity:Math.max(0,p.daily-used(u));
+const outEdge=(w,p)=>w.nat?Math.min(p.edge,w.nat):p.edge;
+const pending=()=>state.wallpapers.filter(w=>w.status==='pending');
+const downloadsToday=()=>sum(Object.entries(state.usage).filter(([k])=>k.endsWith(':'+today())),([,v])=>v);
+function noteText(l){
+  if(!l.nk)return l.note||'';
+  const v=l.nv||{};
+  switch(l.nk){
+    case'welcome':return t('Welcome bonus','هدیه خوشامدگویی');
+    case'launch':return t('Launch grant','اعتبار راه‌اندازی');
+    case'prize':return t('Contest prize','جایزه مسابقه');
+    case'dup':return t('Duplicate grant corrected','اصلاح اعتبار تکراری');
+    case'policy':return t('Adjustment after policy review','تعدیل پس از بررسی قوانین');
+    case'plan':{const p=state.plans[v.plan];const n=p?pname(p):v.plan;return t(`${n} plan · ${v.days} days`,`پلن ${n} · ${num(v.days)} روز`);}
+    case'reward':return t(`Approved: ${v.title}`,`تأیید شد: ${v.title}`);
+  }
+  return'';
+}
+const LT=()=>({bonus:t('Welcome bonus','هدیه خوشامد'),grant:t('Admin grant','اعتبار از مدیر'),deduct:t('Admin deduction','کسر توسط مدیر'),purchase:t('Subscription','اشتراک'),reward:t('Approval reward','پاداش تأیید')});
+function access(w){
+  const u=user(),plan=planOf(u);
+  if(!u&&!state.settings.guestDownloads)return{ok:false,why:'guest'};
+  if(u&&u.status!=='active')return{ok:false,why:'suspended'};
+  if(u&&!u.can.download)return{ok:false,why:'blocked'};
+  if(plan.rank<w.minTier)return{ok:false,why:'tier'};
+  if(remaining(u,plan)<=0)return{ok:false,why:'limit'};
+  return{ok:true};
+}
+const whyMsg=c=>({
+  guest:t('Sign in to download.','برای دانلود وارد شوید.'),
+  suspended:t('Your account is suspended, so downloads are off.','حساب شما مسدود است و دانلود غیرفعال است.'),
+  blocked:t('Downloads are turned off for your account.','دانلود برای حساب شما غیرفعال شده است.'),
+  limit:t("You've used today's downloads. They reset at midnight UTC.",'سهمیه دانلود امروز تمام شده است. نیمه‌شب (UTC) دوباره شارژ می‌شود.')
+})[c];
+
+/* ---- reading uploaded images ---- */
+const fileReads=new WeakMap();
+const dataURL=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(blob);});
+function readImage(file){
+  if(!fileReads.has(file)){
+    const p=dataURL(file).catch(async()=>dataURL(new Blob([await file.arrayBuffer()],{type:file.type})));
+    p.catch(()=>fileReads.delete(file));
+    fileReads.set(file,p);
+  }
+  return fileReads.get(file);
+}
+const loadImg=url=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res({w:i.naturalWidth,h:i.naturalHeight});i.onerror=rej;i.src=url;});
+async function imageSize(file,src){
+  try{const b=await createImageBitmap(file),d={w:b.width,h:b.height};b.close();return d;}catch(e){}
+  try{return await loadImg(src);}catch(e){}
+  const url=URL.createObjectURL(file);
+  try{return await loadImg(url);}finally{URL.revokeObjectURL(url);}
+}
+
+/* ================= ui helpers ================= */
+function toastRaw(msg,kind){
+  const el=document.createElement('div');el.className='toast'+(kind==='err'?' err':'');el.textContent=msg;
+  $('#toasts').appendChild(el);setTimeout(()=>el.remove(),4200);
+}
+function toast(msg,kind){toastRaw(msg,kind);save();}
+const field=(name,label,type,attrs,val,hint)=>{
+  const d=(type==='email'||type==='password'||type==='number')?'dir="ltr" style="text-align:start"':'';
+  return`<label class="field"><span>${label}</span><input name="${name}" type="${type}" ${d} ${attrs||''} value="${esc(val==null?'':val)}">${hint?`<small>${hint}</small>`:''}</label>`;
+};
+const tierSelect=(id,val,attr)=>`<select ${attr||''} id="${id}">${[0,1,2,3].map(i=>`<option value="${i}" ${i===val?'selected':''}>${i===0?t('Free (everyone)','رایگان (همه)'):t(`${tierName(i)} and up`,`${tierName(i)} و بالاتر`)}</option>`).join('')}</select>`;
+function ledgerTable(list,withUser){
+  if(!list.length)return`<p class="muted pad">${t('No wallet activity yet.','هنوز تراکنشی ثبت نشده است.')}</p>`;
+  const lt=LT();
+  return`<div class="scroll"><table class="tbl"><thead><tr><th>${t('Date','تاریخ')}</th>${withUser?`<th>${t('Account','حساب')}</th>`:''}<th>${t('Type','نوع')}</th><th>${t('Note','توضیح')}</th><th class="r">${t('Credits','اعتبار')}</th><th class="r">${t('Balance after','مانده پس از آن')}</th></tr></thead><tbody>${list.map(l=>`<tr><td>${fmt(l.ts)}</td>${withUser?`<td>${esc(uById(l.userId)?uname(uById(l.userId)):t('Deleted account','حساب حذف‌شده'))}</td>`:''}<td>${lt[l.type]}</td><td>${esc(noteText(l))}</td><td class="r ${l.amount<0?'neg':'pos'}"><bdi dir="ltr">${l.amount>0?'+':''}${num(l.amount)}</bdi></td><td class="r">${num(l.after)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ================= public views ================= */
+function shell(inner){
+  const u=user(),plan=planOf(u),left=remaining(u,plan);
+  const navBtn=(r,l)=>`<button class="${state.route===r?'on':''}" data-act="go" data-to="${r}" ${state.route===r?'aria-current="page"':''}>${l}</button>`;
+  const lt=left===Infinity?t('unlimited downloads','دانلود نامحدود'):t(`${num(left)} of ${num(plan.daily)} downloads left today`,`${num(left)} از ${num(plan.daily)} دانلود امروز باقی مانده`);
+  const meter=`<span class="meter">${esc(t(`${pname(plan)} plan`,`پلن ${pname(plan)}`))} · ${lt}</span>`;
+  return`<header class="top"><div class="wrap top-in">
+    <button class="brand" data-act="go" data-to="home" aria-label="${brandName()}">${ico.logo}<span>${brandName()}</span></button>
+    <nav class="nav" aria-label="${t('Main','منوی اصلی')}">${navBtn('home',t('Browse','مرور'))}${navBtn('plans',t('Plans','پلن‌ها'))}${navBtn('submit',t('Submit','ارسال اثر'))}${u?navBtn('wallet',t('Wallet','کیف پول')):''}</nav>
+    <div class="top-right">${meter}
+      ${u?`<button class="chip-btn" data-act="go" data-to="wallet">${ico.wallet}<b>${num(u.balance)}</b> ${t('credits','اعتبار')}</button><span class="who">${esc(uname(u).split(' ')[0])}</span><button class="btn btn-ghost btn-sm" data-act="logout">${t('Sign out','خروج')}</button>`
+        :`<button class="btn btn-ghost btn-sm" data-act="auth" data-tab="login">${t('Sign in','ورود')}</button><button class="btn btn-primary btn-sm" data-act="auth" data-tab="register">${t('Create account','ساخت حساب')}</button>`}
+      <button class="btn btn-ghost btn-sm" data-act="lang" lang="${isFa()?'en':'fa'}">${isFa()?'English':'فارسی'}</button>
+      <button class="icon-btn" data-act="theme" aria-label="${t('Switch between light and dark','تغییر بین حالت روشن و تیره')}">${ico.theme}</button>
+    </div></div></header>
+    <main>${inner}</main>
+    <footer><div class="wrap"><span>${t('Wallperkop — wallpapers for every screen.','والپرکوپ — والپیپر برای هر صفحه‌نمایش.')}</span><button data-act="go" data-to="admin">${t('Admin panel','پنل مدیریت')}</button></div></footer>`;
+}
+function visibleWps(){
+  const f=state.filters,q=f.q.trim().toLowerCase();
+  let l=state.wallpapers.filter(w=>w.status==='approved'&&!w.hidden);
+  if(f.cat!=='All')l=l.filter(w=>w.cat===f.cat);
+  if(f.orient!=='any')l=l.filter(w=>w.orient===f.orient);
+  if(q)l=l.filter(w=>(w.title+' '+(w.tf||'')+' '+wauthor(w)+' '+w.author+' '+w.cat+' '+cname(w.cat)+' '+w.tags.join(' ')).toLowerCase().includes(q));
+  l.sort(f.sort==='popular'?(a,b)=>b.downloads-a.downloads:(a,b)=>b.created-a.created);
+  return l;
+}
+function card(w,rank){
+  const locked=rank<w.minTier;
+  return`<button class="card" data-act="openWp" data-id="${w.id}" aria-label="${esc(wtitle(w))}، ${esc(cname(w.cat))}${w.minTier?`، ${t('plan','پلن')} ${esc(tierName(w.minTier))}`:''}">
+    <img src="${thumb(w)}" alt="" loading="lazy" style="aspect-ratio:${w.aspect}">
+    ${w.minTier?`<span class="tier t${w.minTier}">${locked?ico.lock:''}${esc(tierName(w.minTier))}</span>`:''}
+    <span class="cap"><b>${esc(wtitle(w))}</b><small>${esc(wauthor(w))}</small></span></button>`;
+}
+function gridHTML(){
+  const l=visibleWps(),rank=planOf(user()).rank;
+  if(!state.wallpapers.some(w=>w.status==='approved'&&!w.hidden))return`<div class="empty"><h3>${t('No wallpapers yet','هنوز والپیپری منتشر نشده است')}</h3></div>`;
+  if(!l.length)return`<div class="empty"><h3>${t('No wallpapers match','والپیپری پیدا نشد')}</h3><p>${t('Try a different word, or clear the filters.','عبارت دیگری را امتحان کنید یا فیلترها را پاک کنید.')}</p><button class="btn btn-ghost btn-sm" data-act="clearFilters">${t('Clear filters','پاک کردن فیلترها')}</button></div>`;
+  return`<div class="masonry">${l.map(w=>card(w,rank)).join('')}</div>`;
+}
+const countText=()=>t(`${num(visibleWps().length)} wallpapers`,`${num(visibleWps().length)} والپیپر`);
+function galleryInner(){
+  const f=state.filters;
+  const cats=['All',...new Set(state.wallpapers.filter(w=>w.status==='approved'&&!w.hidden).map(w=>w.cat))];
+  return`<div class="toolbar">
+    <div class="chips" role="group" aria-label="${t('Category','دسته‌بندی')}">${cats.map(c=>`<button class="chip ${f.cat===c?'on':''}" aria-pressed="${f.cat===c}" data-act="cat" data-cat="${esc(c)}">${c==='All'?t('All','همه'):esc(cname(c))}</button>`).join('')}</div>
+    <div class="tools">
+      <label><span class="sr">${t('Search wallpapers','جستجوی والپیپر')}</span><input type="search" placeholder="${t('Search title, artist or tag','جستجوی عنوان، هنرمند یا برچسب')}" value="${esc(f.q)}" data-inp="q"></label>
+      <label><span class="sr">${t('Orientation','جهت تصویر')}</span><select data-chg="orient">${[['any',t('Any shape','هر شکلی')],['landscape',oname('landscape')],['portrait',oname('portrait')],['square',oname('square')]].map(([v,l])=>`<option value="${v}" ${f.orient===v?'selected':''}>${l}</option>`).join('')}</select></label>
+      <label><span class="sr">${t('Sort','مرتب‌سازی')}</span><select data-chg="sort"><option value="new" ${f.sort==='new'?'selected':''}>${t('Newest','جدیدترین')}</option><option value="popular" ${f.sort==='popular'?'selected':''}>${t('Most downloaded','پردانلودترین')}</option></select></label>
+    </div></div>
+    <p class="count" id="count" aria-live="polite">${countText()}</p>
+    <div id="grid">${gridHTML()}</div>`;
+}
+function vHome(){
+  const free=state.wallpapers.filter(w=>w.status==='approved'&&!w.hidden&&w.minTier===0);
+  const ph=free.find(w=>w.orient==='portrait'),lp=free.find(w=>w.orient==='landscape'),fp=state.plans.free;
+  const dl=fp.daily===0?t('unlimited downloads a day','دانلود نامحدود در روز'):t(`${num(fp.daily)} downloads a day`,`روزانه ${num(fp.daily)} دانلود`);
+  return`<section class="hero"><div class="wrap hero-in">
+    <div><h1>${t('Wallpapers for every screen you own','والپیپر برای هر صفحه‌نمایشی که دارید')}</h1>
+      <p class="lead">${t('Browse freely. Create a free account to download and to share your own wallpapers.','آزادانه مرور کنید. برای دانلود و اشتراک‌گذاری آثار خودتان، حساب رایگان بسازید.')}</p>
+      <div class="row"><button class="btn btn-primary btn-lg" data-act="scrollGallery">${t('Browse wallpapers','مرور والپیپرها')}</button><button class="btn btn-ghost btn-lg" data-act="go" data-to="plans">${t('Compare plans','مقایسه پلن‌ها')}</button></div>
+      <p class="fine">${t(`Free plan: ${dl}, up to ${num(fp.edge)} px${fp.watermark?', with a small watermark':''}.`,`پلن رایگان: ${dl}، تا ${num(fp.edge)} پیکسل${fp.watermark?'، همراه با واترمارک کوچک':''}.`)}</p></div>
+    <div class="devices">
+      ${lp?`<button class="laptop" data-act="openWp" data-id="${lp.id}" aria-label="${esc(wtitle(lp))}"><div class="screen"><img src="${thumb(lp)}" alt=""></div></button>`:''}
+      ${ph?`<button class="phone" data-act="openWp" data-id="${ph.id}" aria-label="${esc(wtitle(ph))}"><div class="screen"><img src="${thumb(ph)}" alt=""></div></button>`:''}
+    </div></div></section>
+    <section class="wrap" id="gallery" style="padding-bottom:70px">${galleryInner()}</section>`;
+}
+function contentText(p){
+  if(p.rank===0)return t('Free collection','مجموعه رایگان');
+  if(p.rank>=3)return t('Every collection','همه مجموعه‌ها');
+  const names=[0,1,2,3].filter(i=>i<=p.rank).map(tierName);
+  return t(`${names.join(', ')} collections`,`مجموعه‌های ${names.join('، ')}`);
+}
+function featuresOf(p){
+  const f=[p.daily===0?t('Unlimited downloads','دانلود نامحدود'):t(`${num(p.daily)} downloads a day`,`روزانه ${num(p.daily)} دانلود`),
+    t(`Up to ${num(p.edge)} px on the long edge`,`تا ${num(p.edge)} پیکسل در ضلع بلندتر`),
+    p.watermark?t('Small watermark on downloads','واترمارک کوچک روی فایل‌ها'):t('No watermark','بدون واترمارک'),
+    contentText(p)];
+  if(p.priority)f.push(t('Priority review for your submissions','بررسی اولویت‌دار آثار ارسالی شما'));
+  return f;
+}
+function planCard(p){
+  const u=user(),cur=planOf(u),isCur=cur.id===p.id;
+  let cta;
+  if(p.rank===0)cta=isCur?`<button class="btn btn-ghost" disabled>${t('Your plan','پلن شما')}</button>`:`<p class="muted" style="font-size:.9rem">${t('Applies whenever no subscription is active.','وقتی اشتراکی فعال نباشد این پلن اعمال می‌شود.')}</p>`;
+  else{
+    const label=isCur?t(`Extend by ${p.days} days`,`تمدید ${num(p.days)} روزه`):(p.rank>cur.rank?(cur.rank===0?t('Subscribe','خرید اشتراک'):t('Upgrade','ارتقا')):t('Switch to this plan','تغییر به این پلن'));
+    cta=`<button class="btn ${isCur?'btn-ghost':'btn-primary'}" data-act="buy" data-id="${p.id}">${label}</button>`;
+  }
+  return`<article class="plan ${isCur?'current':''}"><div class="panel-h" style="margin:0"><h3>${esc(pname(p))}</h3>${isCur?`<span class="badge acc">${t('Your plan','پلن شما')}</span>`:''}</div>
+    <div><div class="price">${p.rank===0?t('Free','رایگان'):t(`${num(p.price)} credits`,`${num(p.price)} اعتبار`)}</div><div class="per">${p.rank===0?t('With a free account','با حساب رایگان'):t(`for ${p.days} days · no auto-renew`,`برای ${num(p.days)} روز · بدون تمدید خودکار`)}</div></div>
+    <ul class="feat">${featuresOf(p).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${cta}</article>`;
+}
+function vPlans(){
+  const s=state.settings,list=Object.values(state.plans).filter(p=>p.rank===0||p.active);
+  return`<div class="wrap page"><div class="page-head"><h2>${t('Plans','پلن‌ها')}</h2><p>${t("Subscriptions are paid with wallet credits. Credits can't be bought or withdrawn, so there's never a card or a payout involved.",'اشتراک‌ها با اعتبار کیف پول پرداخت می‌شوند. اعتبار نه خریدنی است و نه قابل برداشت؛ پس هیچ کارت بانکی یا تسویه‌ای در کار نیست.')}</p></div>
+    <div class="plans-grid">${list.map(planCard).join('')}</div>
+    <div class="faq"><div><h3>${t('Where credits come from','اعتبار از کجا می‌آید؟')}</h3><p>${t(`${s.signupBonus?`New accounts start with ${s.signupBonus} credits. `:''}${s.approvalReward?`Each wallpaper you submit that gets approved earns ${s.approvalReward} more. `:''}Wallperkop can also grant credits for contests and special cases.`,`${s.signupBonus?`حساب‌های جدید با ${num(s.signupBonus)} اعتبار شروع می‌کنند. `:''}${s.approvalReward?`برای هر والپیپر تأییدشده ${num(s.approvalReward)} اعتبار دیگر می‌گیرید. `:''}والپرکوپ می‌تواند برای مسابقه‌ها و موارد خاص هم اعتبار هدیه بدهد.`)}</p></div>
+    <div><h3>${t('What happens when a plan ends','وقتی پلن تمام شود چه می‌شود؟')}</h3><p>${t("Plans don't renew by themselves. When one ends you're back on the Free plan, and you can pick a plan again whenever you have the credits.",'پلن‌ها خودکار تمدید نمی‌شوند. با پایان پلن به پلن رایگان برمی‌گردید و هر وقت اعتبار داشتید می‌توانید دوباره پلن بگیرید.')}</p></div>
+    <div><h3>${t('Locked wallpapers','والپیپرهای قفل‌شده')}</h3><p>${t("Some wallpapers belong to a higher collection. You'll see a lock on them until your plan includes that collection.",'بعضی والپیپرها به مجموعه‌ای بالاتر تعلق دارند. تا وقتی پلن شما آن مجموعه را شامل نشود، قفل روی آن‌ها دیده می‌شود.')}</p></div></div></div>`;
+}
+function vWallet(){
+  const u=user();
+  if(!u)return`<div class="wrap page"><div class="empty"><h3>${t('Sign in to see your wallet','برای دیدن کیف پول وارد شوید')}</h3><p>${t('Your wallet holds the credits you spend on plans.','کیف پول شما اعتبارهایی را نگه می‌دارد که برای پلن‌ها خرج می‌کنید.')}</p><button class="btn btn-primary" data-act="auth" data-tab="login">${t('Sign in','ورود')}</button></div></div>`;
+  const p=planOf(u),sub=subActive(u);
+  const rows=state.ledger.filter(l=>l.userId===u.id).sort((a,b)=>b.ts-a.ts);
+  return`<div class="wrap page"><div class="page-head"><h2>${t('Wallet','کیف پول')}</h2><p>${t("Credits stay inside Wallperkop and only pay for subscriptions. They can't be added or withdrawn.",'اعتبارها فقط داخل والپرکوپ می‌مانند و فقط برای اشتراک خرج می‌شوند. افزودن یا برداشت وجه ممکن نیست.')}</p></div>
+    <div class="two"><div class="stack">
+      <div class="panel"><p class="muted">${t('Balance','موجودی')}</p><div class="balance">${num(u.balance)}</div><p class="muted" style="margin-top:6px">${t('credits','اعتبار')}</p>
+        ${u.frozen?`<p class="note bad" style="margin-top:14px">${t("Your wallet is frozen, so credits can't be spent right now.",'کیف پول شما مسدود است و فعلاً نمی‌توانید اعتبار خرج کنید.')}</p>`:''}</div>
+      <div class="panel"><div class="panel-h"><h3>${t('Current plan','پلن فعلی')}</h3><span class="badge ${sub?'good':''}">${esc(pname(p))}</span></div>
+        <p class="muted">${sub?t(`Active until ${fmt(u.sub.expires)}. It won't renew by itself.`,`فعال تا ${fmt(u.sub.expires)}. خودکار تمدید نمی‌شود.`):t("You're on the Free plan.",'شما روی پلن رایگان هستید.')}</p>
+        <div style="margin-top:14px"><button class="btn btn-primary btn-sm" data-act="go" data-to="plans">${sub?t('Change plan','تغییر پلن'):t('See plans','دیدن پلن‌ها')}</button></div></div>
+    </div><div class="panel"><div class="panel-h"><h3>${t('Activity','تراکنش‌ها')}</h3></div>${ledgerTable(rows,false)}</div></div></div>`;
+}
+const SUBMIT_CATS=['Abstract','Dark','Gradient','Landscape','Minimal','Retro','Nature','Space'];
+function vSubmit(){
+  const u=user(),s=state.settings;
+  if(!u)return`<div class="wrap page"><div class="empty"><h3>${t('Sign in to submit a wallpaper','برای ارسال والپیپر وارد شوید')}</h3><p>${t("You don't need an account to browse or download, but you do need one to share your own work.",'برای مرور و دانلود به حساب نیازی نیست، اما برای ارسال اثر خودتان باید حساب داشته باشید.')}</p><button class="btn btn-primary" data-act="auth" data-tab="register">${t('Create account','ساخت حساب')}</button></div></div>`;
+  const mine=state.wallpapers.filter(w=>w.authorId===u.id).sort((a,b)=>b.created-a.created);
+  let block='';
+  if(u.status!=='active')block=t("Your account is suspended, so you can't submit right now.",'حساب شما مسدود است و فعلاً نمی‌توانید اثر ارسال کنید.');
+  else if(!u.can.submit)block=t('Submissions are turned off for your account.','ارسال اثر برای حساب شما غیرفعال شده است.');
+  else if(!s.submissionsOpen)block=t('Submissions are paused. Check back soon.','دریافت آثار فعلاً متوقف است. بعداً سر بزنید.');
+  const form=block?`<p class="note warn">${block}</p>`:`<form data-form="submit" class="stack">
+    <label class="field"><span>${t('Image file','فایل تصویر')}</span><input type="file" name="file" accept="image/png,image/jpeg,image/webp" data-chg="preview" required><small>${t('PNG, JPG or WebP · at least 1280 px on the long edge · up to 8 MB','PNG، JPG یا WebP · دست‌کم ۱۲۸۰ پیکسل در ضلع بلندتر · تا ۸ مگابایت')}</small></label>
+    <div class="preview" id="preview">${t('Preview appears here','پیش‌نمایش اینجا نمایش داده می‌شود')}</div>
+    ${field('title',t('Title','عنوان'),'text','required minlength="3" maxlength="48"','')}
+    <label class="field"><span>${t('Category','دسته‌بندی')}</span><select name="cat">${SUBMIT_CATS.map(c=>`<option value="${c}">${esc(cname(c))}</option>`).join('')}</select></label>
+    ${field('tags',t('Tags','برچسب‌ها'),'text','maxlength="60"','',t('Optional, separated by commas','اختیاری، با ویرگول جدا کنید'))}
+    <button class="btn btn-primary" type="submit">${t('Send for review','ارسال برای بررسی')}</button>
+    <p class="hint" style="margin:0">${planOf(u).priority?t('Your plan gets priority review. ','پلن شما بررسی اولویت‌دار دارد. '):''}${s.approvalReward?t(`Approved wallpapers earn ${s.approvalReward} credits.`,`برای هر والپیپر تأییدشده ${num(s.approvalReward)} اعتبار می‌گیرید.`):''}</p></form>`;
+  const stat=w=>w.status==='approved'?`<span class="badge good">${t('Published','منتشر شد')}</span>`:w.status==='pending'?`<span class="badge warn">${t('In review','در حال بررسی')}</span>`:`<span class="badge bad">${t('Rejected','رد شد')}</span>`;
+  return`<div class="wrap page"><div class="page-head"><h2>${t('Submit a wallpaper','ارسال والپیپر')}</h2><p>${t('Every submission is checked by an admin before it goes live.','هر اثر پیش از انتشار توسط مدیر بررسی می‌شود.')}</p></div>
+    <div class="two"><div class="panel">${form}</div>
+    <div class="panel"><div class="panel-h"><h3>${t('Your submissions','آثار ارسالی شما')}</h3></div>${mine.length?`<div class="scroll"><table class="tbl"><tbody>${mine.map(w=>`<tr><td><img class="thumb" src="${thumb(w)}" alt="" style="aspect-ratio:${w.aspect}"></td><td><b>${esc(wtitle(w))}</b><div class="muted" style="font-size:.85rem">${fmt(w.created)}${w.status==='rejected'&&wreason(w)?` · ${esc(wreason(w))}`:''}</div></td><td class="r">${stat(w)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="muted">${t('Nothing submitted yet. Your first wallpaper will show up here with its review status.','هنوز اثری ارسال نکرده‌اید. اولین والپیپر شما همراه با وضعیت بررسی اینجا نمایش داده می‌شود.')}</p>`}</div></div></div>`;
+}
+const views={home:vHome,plans:vPlans,wallet:vWallet,submit:vSubmit};
+
+/* ================= modals ================= */
+function mWp(m){
+  const w=wp(m.id);if(!w)return'';
+  const u=user(),plan=planOf(u),a=access(w),edge=outEdge(w,plan),d=dims(w.aspect,edge),left=remaining(u,plan);
+  const size=`<bdi dir="ltr">${raw(d.w)} × ${raw(d.h)}</bdi>`;
+  let cta;
+  if(a.ok)cta=`<button class="btn btn-primary btn-lg" data-act="download" data-id="${w.id}">${ico.download} ${t('Download','دانلود')} ${size}</button>`;
+  else if(a.why==='tier')cta=`<p class="note warn">${t(`This wallpaper is part of the ${tierName(w.minTier)} collection and above.`,`این والپیپر جزو مجموعه ${tierName(w.minTier)} و بالاتر است.`)}</p><button class="btn btn-primary" data-act="plansFromModal">${t('See plans','دیدن پلن‌ها')}</button>`;
+  else if(a.why==='limit')cta=`<p class="note warn">${whyMsg('limit')}</p><button class="btn btn-primary" data-act="plansFromModal">${t('Get more downloads','دانلود بیشتر بگیرید')}</button>`;
+  else cta=`<p class="note warn">${whyMsg(a.why)}</p>${a.why==='guest'?`<button class="btn btn-primary" data-act="auth" data-tab="login">${t('Sign in','ورود')}</button>`:''}`;
+  return`<div class="wpm"><div class="view"><img src="${thumb(w)}" alt="${esc(wtitle(w))}"></div>
+    <div><h2 id="dlg-title">${esc(wtitle(w))}</h2><p class="muted">${t('by','اثر')} ${esc(wauthor(w))}</p>
+      <div class="row" style="margin-top:12px"><span class="badge">${esc(cname(w.cat))}</span><span class="badge">${oname(w.orient)}</span>${w.minTier?`<span class="badge acc">${esc(tierName(w.minTier))}</span>`:`<span class="badge good">${t('Free','رایگان')}</span>`}${w.tags.map(x=>`<span class="badge">${esc(x)}</span>`).join('')}</div>
+      <dl class="kv"><div><dt>${t('Your plan','پلن شما')}</dt><dd>${esc(pname(plan))}</dd></div><div><dt>${t('File size','اندازه فایل')}</dt><dd>${size} px PNG</dd></div><div><dt>${t('Watermark','واترمارک')}</dt><dd>${plan.watermark?t('Yes','دارد'):t('No','ندارد')}</dd></div><div><dt>${t('Downloads left today','دانلود باقی‌مانده امروز')}</dt><dd>${left===Infinity?t('Unlimited','نامحدود'):t(`${num(left)} of ${num(plan.daily)}`,`${num(left)} از ${num(plan.daily)}`)}</dd></div><div><dt>${t('Downloaded by','تعداد دانلود')}</dt><dd>${t(`${num(w.downloads)} people`,`${num(w.downloads)} بار`)}</dd></div></dl>
+      <div class="stack">${cta}</div></div></div>`;
+}
+function mAuth(m){
+  const reg=m.tab==='register',s=state.settings;
+  const body=reg&&!s.registrationOpen?`<p class="note warn">${t('New accounts are closed for now. Sign in if you already have one.','ساخت حساب جدید فعلاً بسته است. اگر حساب دارید وارد شوید.')}</p>`:`<form data-form="${reg?'register':'login'}" class="stack">
+    ${reg?field('name',t('Name','نام'),'text','autocomplete="name" required maxlength="40"',''):''}
+    ${field('email',t('Email','ایمیل'),'email','autocomplete="email" required','')}
+    ${field('password',t('Password','رمز عبور'),'password',`autocomplete="${reg?'new-password':'current-password'}" required ${reg?'minlength="8"':''}`,'',reg?t('At least 8 characters','دست‌کم ۸ نویسه'):'')}
+    <button class="btn btn-primary" type="submit">${reg?t('Create account','ساخت حساب'):t('Sign in','ورود')}</button></form>`;
+  return`<h2 id="dlg-title">${reg?t('Create your account','ساخت حساب کاربری'):t('Welcome back','خوش برگشتید')}</h2>
+    <div class="seg"><button type="button" class="${reg?'':'on'}" data-act="authTab" data-tab="login">${t('Sign in','ورود')}</button><button type="button" class="${reg?'on':''}" data-act="authTab" data-tab="register">${t('Create account','ساخت حساب')}</button></div>
+    ${m.note?`<p class="note" style="margin-bottom:14px">${esc(m.note)}</p>`:''}${m.error?`<p class="err" role="alert" style="margin-bottom:14px">${esc(m.error)}</p>`:''}${body}
+    <p class="hint">${reg?(s.signupBonus&&s.registrationOpen?t(`New accounts start with ${s.signupBonus} credits.`,`حساب‌های جدید با ${num(s.signupBonus)} اعتبار شروع می‌کنند.`):''):''}</p>`;
+}
+function mPlan(m){
+  const u=user(),p=state.plans[m.id],cur=subActive(u)?state.plans[u.sub.planId]:null;
+  const base=cur&&cur.id===p.id?u.sub.expires:Date.now(),until=base+p.days*DAY;
+  let issue='';
+  if(u.frozen)issue=t("Your wallet is frozen, so it can't pay for plans right now.",'کیف پول شما مسدود است و فعلاً نمی‌تواند هزینه پلن را بپردازد.');
+  else if(u.balance<p.price)issue=t(`You need ${num(p.price-u.balance)} more credits. Credits can't be bought here; they come from the welcome bonus, approved wallpapers and grants.`,`به ${num(p.price-u.balance)} اعتبار بیشتر نیاز دارید. اعتبار اینجا خریدنی نیست؛ از هدیه خوشامد، والپیپرهای تأییدشده و هدیه‌های مدیر به دست می‌آید.`);
+  const warn=cur?(cur.id===p.id?t(`Your current plan is extended by ${p.days} days.`,`پلن فعلی شما ${num(p.days)} روز تمدید می‌شود.`):t(`This replaces your ${pname(cur)} plan. Unused time isn't refunded.`,`این پلن جایگزین پلن ${pname(cur)} شما می‌شود. زمان باقی‌مانده بازگردانده نمی‌شود.`)):'';
+  return`<h2 id="dlg-title">${t(`${esc(pname(p))} plan`,`پلن ${esc(pname(p))}`)}</h2>
+    <dl class="kv"><div><dt>${t('Cost','هزینه')}</dt><dd>${t(`${num(p.price)} credits`,`${num(p.price)} اعتبار`)}</dd></div><div><dt>${t('Balance now','موجودی فعلی')}</dt><dd>${num(u.balance)}</dd></div><div><dt>${t('Balance after','موجودی پس از خرید')}</dt><dd>${num(u.balance-p.price)}</dd></div><div><dt>${t('Active until','فعال تا')}</dt><dd>${fmt(until)}</dd></div></dl>
+    ${warn?`<p class="note" style="margin-bottom:12px">${warn}</p>`:''}${issue?`<p class="err" role="alert" style="margin-bottom:12px">${issue}</p>`:''}
+    <div class="row" style="justify-content:flex-end"><button class="btn btn-ghost" data-act="closeModal">${t('Cancel','انصراف')}</button><button class="btn btn-primary" data-act="confirmBuy" data-id="${p.id}" ${issue?'disabled':''}>${t(`Pay ${num(p.price)} credits`,`پرداخت ${num(p.price)} اعتبار`)}</button></div>`;
+}
+function mReject(m){
+  const w=wp(m.id);
+  return`<h2 id="dlg-title">${t(`Reject “${esc(wtitle(w))}”`,`رد «${esc(wtitle(w))}»`)}</h2><form data-form="reject" data-id="${w.id}" class="stack">
+    <label class="field"><span>${t('Reason for the artist','دلیل برای هنرمند')}</span><textarea name="reason" rows="3" required maxlength="160" placeholder="${t('For example: resolution is too low','مثلاً: وضوح تصویر کم است')}"></textarea></label>
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn btn-ghost" data-act="closeModal">${t('Cancel','انصراف')}</button><button class="btn btn-danger" type="submit">${t('Reject wallpaper','رد والپیپر')}</button></div></form>`;
+}
+function mConfirm(m){
+  return`<h2 id="dlg-title">${esc(m.title)}</h2><p class="muted" style="margin-bottom:18px">${esc(m.body)}</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn btn-ghost" data-act="closeModal">${t('Cancel','انصراف')}</button><button class="btn ${m.danger?'btn-danger':'btn-primary'}" data-act="${m.act}" data-id="${m.id||''}">${esc(m.label)}</button></div>`;
+}
+function mUser(m){
+  const u=uById(m.id),p=planOf(u),sub=subActive(u);
+  const paid=Object.values(state.plans).filter(x=>x.rank>0);
+  return`<h2 id="dlg-title">${esc(uname(u))}</h2>
+    <p class="muted">${ltr(u.email)} · ${t('joined','عضویت')} ${fmt(u.joined)}</p>
+    <div class="row" style="margin-top:10px"><span class="badge ${u.status==='active'?'good':'bad'}">${u.status==='active'?t('Active','فعال'):t('Suspended','مسدود')}</span><span class="badge ${sub?'acc':''}">${t(`${pname(p)} plan`,`پلن ${pname(p)}`)}${sub?t(` until ${fmt(u.sub.expires)}`,` تا ${fmt(u.sub.expires)}`):''}</span>${u.frozen?`<span class="badge warn">${t('Wallet frozen','کیف پول مسدود')}</span>`:''}</div>
+    <div class="sec"><h3>${t('Wallet','کیف پول')} · ${t(`${num(u.balance)} credits`,`${num(u.balance)} اعتبار`)}</h3>
+      <form data-form="adjust" data-uid="${u.id}" class="inline">${field('amount',t('Amount','مقدار'),'number','min="1" step="1" required','')}${field('note',t('Note for the ledger','توضیح برای دفتر تراکنش'),'text','required maxlength="80" dir="auto"','')}
+        <button class="btn btn-primary btn-sm" type="submit" data-kind="grant">${t('Grant','افزودن')}</button><button class="btn btn-ghost btn-sm" type="submit" data-kind="deduct">${t('Deduct','کسر')}</button></form>
+      <div style="margin-top:10px"><button class="btn btn-ghost btn-sm" data-act="toggleFreeze" data-id="${u.id}">${u.frozen?t('Unfreeze wallet','رفع مسدودی کیف پول'):t('Freeze wallet','مسدود کردن کیف پول')}</button> <span class="muted" style="font-size:.85rem">${t("A frozen wallet can't pay for plans.",'کیف پول مسدود نمی‌تواند پلن بخرد.')}</span></div></div>
+    <div class="sec"><h3>${t('Subscription','اشتراک')}</h3>
+      <form data-form="grantPlan" data-uid="${u.id}" class="inline"><label class="field"><span>${t('Plan','پلن')}</span><select name="plan">${paid.map(x=>`<option value="${x.id}">${esc(pname(x))}</option>`).join('')}</select></label>${field('days',t('Days','روز'),'number','min="1" max="365" required','30')}
+        <button class="btn btn-primary btn-sm" type="submit">${t('Assign plan','اختصاص پلن')}</button>${sub?`<button class="btn btn-ghost btn-sm" type="button" data-act="removePlan" data-id="${u.id}">${t('Remove plan','حذف پلن')}</button>`:''}</form>
+      <p class="muted" style="font-size:.85rem;margin-top:8px">${t("Assigned plans are free for the user and don't touch their wallet.",'پلن‌های اختصاصی برای کاربر رایگان‌اند و به کیف پولش دست نمی‌زنند.')}</p></div>
+    <div class="sec"><h3>${t('Access','دسترسی')}</h3>
+      <label class="check"><input type="checkbox" data-chg="can" data-key="download" data-uid="${u.id}" ${u.can.download?'checked':''}> ${t('Can download wallpapers','می‌تواند والپیپر دانلود کند')}</label>
+      <label class="check" style="margin-top:8px"><input type="checkbox" data-chg="can" data-key="submit" data-uid="${u.id}" ${u.can.submit?'checked':''}> ${t('Can submit wallpapers','می‌تواند والپیپر ارسال کند')}</label>
+      <div style="margin-top:14px"><button class="btn ${u.status==='active'?'btn-danger':'btn-primary'} btn-sm" data-act="toggleSuspend" data-id="${u.id}">${u.status==='active'?t('Suspend account','مسدود کردن حساب'):t('Reinstate account','رفع مسدودی حساب')}</button></div></div>`;
+}
+function renderModal(focus){
+  const root=$('#modal-root'),m=state.modal;
+  if(!m){root.innerHTML='';document.body.classList.remove('lock');return;}
+  const body=({wp:mWp,auth:mAuth,plan:mPlan,reject:mReject,user:mUser,confirm:mConfirm})[m.type](m);
+  root.innerHTML=`<div class="scrim"><div class="dialog ${m.type==='wp'||m.type==='user'?'wide':''}" role="dialog" aria-modal="true" aria-labelledby="dlg-title" tabindex="-1"><button class="icon-btn dlg-x" data-act="closeModal" aria-label="${t('Close','بستن')}">${ico.close}</button>${body}</div></div>`;
+  document.body.classList.add('lock');
+  const d=$('.dialog',root);
+  (focus?(d.querySelector('input:not([type=hidden]),select,textarea')||d.querySelector('.btn-primary:not(:disabled)')||d):d).focus();
+}
+let lastFocus=null;
+function openModal(m){lastFocus=document.activeElement;state.modal=m;renderModal(true);}
+function closeModal(){state.modal=null;renderModal();if(lastFocus&&document.contains(lastFocus))lastFocus.focus();}
+
+/* ================= admin ================= */
+function adminLogin(){
+  return`<div class="login-card"><div class="brand" style="margin-bottom:18px">${ico.logo}<span>${t('Wallperkop admin','مدیریت والپرکوپ')}</span></div>
+    <div class="panel"><h2 style="font-size:1.4rem;margin-bottom:14px">${t('Admin sign in','ورود مدیر')}</h2>
+    ${state.adminError?`<p class="err" role="alert" style="margin-bottom:14px">${esc(state.adminError)}</p>`:''}
+    <form data-form="adminLogin" class="stack">${field('email',t('Email','ایمیل'),'email','autocomplete="username" required','')}${field('password',t('Password','رمز عبور'),'password','autocomplete="current-password" required','')}
+    <button class="btn btn-primary" type="submit">${t('Sign in','ورود')}</button></form></div>
+    <div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" data-act="go" data-to="home">${t('Back to the site','بازگشت به سایت')}</button><button class="btn btn-ghost btn-sm" data-act="lang">${isFa()?'English':'فارسی'}</button></div></div>`;
+}
+function adminView(){
+  if(!state.admin)return adminLogin();
+  const secs=[['overview',t('Overview','نمای کلی')],['queue',t('Review queue','صف بررسی')],['wallpapers',t('Wallpapers','والپیپرها')],['users',t('Users','کاربران')],['plans',t('Plans and free tier','پلن‌ها و سطح رایگان')],['wallet',t('Wallet and ledger','کیف پول و تراکنش‌ها')],['access',t('Access rules','قوانین دسترسی')]];
+  const pc=pending().length;
+  return`<div class="admin"><aside class="side"><div class="brand">${ico.logo}<span>${t('Wallperkop admin','مدیریت والپرکوپ')}</span></div>
+    ${secs.map(([k,l])=>`<button class="nv ${state.adminSection===k?'on':''}" data-act="adminGo" data-sec="${k}">${l}${k==='queue'&&pc?`<span class="badge warn">${num(pc)}</span>`:''}</button>`).join('')}
+    <div class="spacer"></div><button class="nv" data-act="lang">${isFa()?'English':'فارسی'}</button><button class="nv" data-act="go" data-to="home">${t('View site','دیدن سایت')}</button><button class="nv" data-act="adminOut">${t('Sign out','خروج')}</button></aside>
+    <section class="admin-main">${SEC[state.adminSection]()}</section></div>`;
+}
+const head=(a,b)=>`<header><h2>${a}</h2><p>${b}</p></header>`;
+const SEC={
+  overview(){
+    const act=state.users.filter(subActive).length,pc=pending().length;
+    const stats=[[t('Accounts','حساب‌ها'),num(state.users.length)],[t('Active subscriptions','اشتراک‌های فعال'),num(act)],[t('Credits in wallets','اعتبار در کیف پول‌ها'),num(sum(state.users,u=>u.balance))],[t('Waiting for review','در انتظار بررسی'),num(pc)],[t('Downloads today','دانلودهای امروز'),num(downloadsToday())]];
+    const paid=Object.values(state.plans).filter(p=>p.rank>0),counts=paid.map(p=>state.users.filter(u=>subActive(u)&&u.sub.planId===p.id).length),mx=Math.max(1,...counts);
+    const recent=state.ledger.slice().sort((a,b)=>b.ts-a.ts).slice(0,6);
+    return head(t('Overview','نمای کلی'),t('A snapshot of accounts, subscriptions and wallet activity.','خلاصه‌ای از حساب‌ها، اشتراک‌ها و فعالیت کیف پول‌ها.'))+
+      `<dl class="stats">${stats.map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      ${pc?`<div class="note warn" style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><span>${t(`${pc} wallpaper${pc>1?'s':''} waiting for review.`,`${num(pc)} والپیپر در انتظار بررسی است.`)}</span><button class="btn btn-primary btn-sm" data-act="adminGo" data-sec="queue">${t('Open review queue','باز کردن صف بررسی')}</button></div>`:''}
+      <div class="panel"><div class="panel-h"><h3>${t('Active subscriptions by plan','اشتراک‌های فعال به تفکیک پلن')}</h3></div><div class="bars">${paid.map((p,i)=>`<div class="bar"><span>${esc(pname(p))}</span><i style="width:${Math.max(4,counts[i]/mx*100)}%"></i><b>${num(counts[i])}</b></div>`).join('')}</div></div>
+      <div class="panel"><div class="panel-h"><h3>${t('Recent wallet activity','تراکنش‌های اخیر')}</h3></div>${ledgerTable(recent,true)}</div>`;
+  },
+  queue(){
+    const list=pending().sort((a,b)=>{const pa=planOf(uById(a.authorId)).priority?1:0,pb=planOf(uById(b.authorId)).priority?1:0;return pb-pa||a.created-b.created;});
+    const body=list.length?list.map(w=>{const au=uById(w.authorId);return`<article class="qcard"><img src="${thumb(w)}" alt="${esc(wtitle(w))}">
+      <div><h3>${esc(wtitle(w))}</h3><p class="muted" style="font-size:.9rem">${t('by','اثر')} ${esc(wauthor(w))} · ${esc(cname(w.cat))} · ${oname(w.orient)} · ${fmt(w.created)}</p>
+      <div class="row" style="margin-top:8px">${au&&planOf(au).priority?`<span class="badge acc">${t('Priority','اولویت‌دار')}</span>`:''}<span class="badge">${au?t(`${pname(planOf(au))} plan`,`پلن ${pname(planOf(au))}`):t('Unknown','نامشخص')}</span>${w.tags.map(x=>`<span class="badge">${esc(x)}</span>`).join('')}</div>
+      <div class="field" style="margin-top:12px;max-width:260px"><label for="tier-${w.id}">${t('Collection','مجموعه')}</label>${tierSelect('tier-'+w.id,0)}</div></div>
+      <div class="acts"><button class="btn btn-primary btn-sm" data-act="approve" data-id="${w.id}">${t('Approve','تأیید')}${state.settings.approvalReward?` (+${num(state.settings.approvalReward)})`:''}</button><button class="btn btn-ghost btn-sm" data-act="rejectOpen" data-id="${w.id}">${t('Reject','رد')}</button></div></article>`;}).join(''):`<div class="empty"><h3>${t('Nothing waiting','موردی در انتظار نیست')}</h3><p>${t('New submissions from artists show up here.','آثار تازه ارسال‌شده توسط هنرمندان اینجا نمایش داده می‌شود.')}</p></div>`;
+    return head(t('Review queue','صف بررسی'),t('Approve a wallpaper to publish it and pay the artist, or reject it with a reason.','والپیپر را تأیید کنید تا منتشر شود و به هنرمند پاداش برسد، یا با ذکر دلیل ردش کنید.'))+`<div class="stack">${body}</div>`;
+  },
+  wallpapers(){
+    const f=state.adminWpFilter;
+    let l=state.wallpapers.filter(w=>w.status==='approved');
+    if(f==='published')l=l.filter(w=>!w.hidden);if(f==='hidden')l=l.filter(w=>w.hidden);
+    l.sort((a,b)=>b.created-a.created);
+    return head(t('Wallpapers','والپیپرها'),t('Choose which collection each wallpaper belongs to, hide it, or remove it.','مشخص کنید هر والپیپر در کدام مجموعه باشد؛ یا آن را مخفی یا حذف کنید.'))+
+      `<div class="panel"><div class="panel-h"><h3>${t(`${num(l.length)} wallpapers`,`${num(l.length)} والپیپر`)}</h3><label><span class="sr">${t('Filter','فیلتر')}</span><select class="plain-input" data-chg="wpFilter">${[['all',t('All','همه')],['published',t('Published','منتشرشده')],['hidden',t('Hidden','مخفی')]].map(([v,x])=>`<option value="${v}" ${f===v?'selected':''}>${x}</option>`).join('')}</select></label></div>
+      <div class="scroll"><table class="tbl"><thead><tr><th></th><th>${t('Title','عنوان')}</th><th>${t('Collection','مجموعه')}</th><th class="r">${t('Downloads','دانلود')}</th><th></th></tr></thead><tbody>${l.map(w=>`<tr><td><img class="thumb" src="${thumb(w)}" alt="" style="aspect-ratio:${w.aspect}"></td>
+      <td><b>${esc(wtitle(w))}</b><div class="muted" style="font-size:.85rem">${esc(wauthor(w))} · ${esc(cname(w.cat))}${w.hidden?` · ${t('hidden','مخفی')}`:''}</div></td>
+      <td><label><span class="sr">${t('Collection for','مجموعه برای')} ${esc(wtitle(w))}</span>${tierSelect('t-'+w.id,w.minTier,`data-chg="wpTier" data-id="${w.id}"`)}</label></td><td class="r">${num(w.downloads)}</td>
+      <td class="r" style="white-space:nowrap"><button class="btn btn-ghost btn-sm" data-act="toggleHide" data-id="${w.id}">${w.hidden?t('Show','نمایش'):t('Hide','مخفی')}</button> <button class="btn btn-ghost btn-sm" data-act="delAsk" data-id="${w.id}">${t('Delete','حذف')}</button></td></tr>`).join('')}</tbody></table></div></div>`;
+  },
+  users(){
+    return head(t('Users','کاربران'),t('Manage wallets, plans and access for each account.','کیف پول، پلن و دسترسی هر حساب را مدیریت کنید.'))+
+      `<div class="panel"><div class="panel-h"><h3>${t('Accounts','حساب‌ها')}</h3><label><span class="sr">${t('Search accounts','جستجوی حساب')}</span><input type="search" class="plain-input" placeholder="${t('Search name or email','جستجوی نام یا ایمیل')}" value="${esc(state.adminUserQ)}" data-inp="userQ"></label></div>
+      <div class="scroll" id="user-list">${userRows()}</div></div>`;
+  },
+  plans(){
+    const ps=Object.values(state.plans);
+    return head(t('Plans and free tier','پلن‌ها و سطح رایگان'),t('Edit prices, limits and perks. Changes apply right away.','قیمت‌ها، محدودیت‌ها و امکانات را ویرایش کنید. تغییرات فوری اعمال می‌شود.'))+
+      `<p class="note">${t("The Free plan applies to everyone without a subscription.",'پلن رایگان برای همه کسانی که اشتراک ندارند اعمال می‌شود.')}</p><div class="stack">${ps.map(planForm).join('')}</div>`;
+  },
+  wallet(){
+    const s=state.settings,iss=sum(state.ledger.filter(l=>l.amount>0),l=>l.amount),spent=-sum(state.ledger.filter(l=>l.type==='purchase'),l=>l.amount),rem=-sum(state.ledger.filter(l=>l.type==='deduct'),l=>l.amount);
+    const ty=state.ledgerType,list=state.ledger.filter(l=>ty==='all'||l.type===ty).sort((a,b)=>b.ts-a.ts).slice(0,100),lt=LT();
+    return head(t('Wallet and ledger','کیف پول و تراکنش‌ها'),t('Credits live only inside Wallperkop. Nobody can add or withdraw them, so every change is listed here.','اعتبارها فقط داخل والپرکوپ وجود دارند و هیچ‌کس نمی‌تواند وجه اضافه یا برداشت کند؛ پس هر تغییر اینجا ثبت می‌شود.'))+
+      `<dl class="stats"><div><dt>${t('Credits issued','اعتبار صادرشده')}</dt><dd>${num(iss)}</dd></div><div><dt>${t('Spent on plans','خرج‌شده برای پلن‌ها')}</dt><dd>${num(spent)}</dd></div><div><dt>${t('Removed by admins','کسرشده توسط مدیر')}</dt><dd>${num(rem)}</dd></div><div><dt>${t('In wallets now','اکنون در کیف پول‌ها')}</dt><dd>${num(sum(state.users,u=>u.balance))}</dd></div></dl>
+      <form class="panel" data-form="rules"><div class="panel-h"><h3>${t('Credit rules','قوانین اعتبار')}</h3></div><div class="grid-2">${field('signupBonus',t('Welcome bonus','هدیه خوشامد'),'number','min="0" step="1" required',s.signupBonus,t('Credits a new account starts with','اعتبار اولیه حساب جدید'))}${field('approvalReward',t('Approval reward','پاداش تأیید'),'number','min="0" step="1" required',s.approvalReward,t('Credits paid when a submission is approved','اعتباری که با تأیید یک اثر پرداخت می‌شود'))}</div>
+      <div style="margin-top:14px"><button class="btn btn-primary btn-sm" type="submit">${t('Save rules','ذخیره قوانین')}</button></div></form>
+      <div class="panel"><div class="panel-h"><h3>${t('Ledger','دفتر تراکنش')}</h3><label><span class="sr">${t('Entry type','نوع تراکنش')}</span><select class="plain-input" data-chg="ledgerType"><option value="all">${t('All entries','همه تراکنش‌ها')}</option>${Object.keys(lt).map(k=>`<option value="${k}" ${ty===k?'selected':''}>${lt[k]}</option>`).join('')}</select></label></div>${ledgerTable(list,true)}</div>`;
+  },
+  access(){
+    const s=state.settings,sw=(k,a,b)=>`<label class="switch-row"><span><b>${a}</b><small>${b}</small></span><input type="checkbox" role="switch" data-chg="setting" data-key="${k}" ${s[k]?'checked':''}></label>`;
+    const rs=state.users.filter(u=>u.status!=='active'||u.frozen||!u.can.download||!u.can.submit);
+    const byTier=[0,1,2,3].map(i=>[tierName(i),state.wallpapers.filter(w=>w.status==='approved'&&w.minTier===i).length]);
+    const mxT=Math.max(1,...byTier.map(x=>x[1]));
+    return head(t('Access rules','قوانین دسترسی'),t('Control who can sign up, download and submit.','تعیین کنید چه کسی می‌تواند ثبت‌نام، دانلود و ارسال کند.'))+
+      `<div class="panel">${sw('registrationOpen',t('New registrations','ثبت‌نام جدید'),t('Anyone can create an account.','هر کسی می‌تواند حساب بسازد.'))}${sw('submissionsOpen',t('Wallpaper submissions','دریافت والپیپر'),t('Signed-in artists can send wallpapers for review.','هنرمندان واردشده می‌توانند والپیپر برای بررسی بفرستند.'))}</div>
+      <div class="panel"><div class="panel-h"><h3>${t('Restricted accounts','حساب‌های دارای محدودیت')}</h3></div>${rs.length?`<div class="scroll"><table class="tbl"><tbody>${rs.map(u=>`<tr><td><b>${esc(uname(u))}</b><div class="muted" style="font-size:.85rem">${ltr(u.email)}</div></td><td>${flags(u)}</td><td class="r"><button class="btn btn-ghost btn-sm" data-act="userManage" data-id="${u.id}">${t('Manage','مدیریت')}</button></td></tr>`).join('')}</tbody></table></div>`:`<p class="muted">${t('No accounts are restricted.','هیچ حسابی محدود نشده است.')}</p>`}</div>
+      <div class="panel"><div class="panel-h"><h3>${t('Wallpapers by collection','والپیپرها به تفکیک مجموعه')}</h3></div><div class="bars">${byTier.map(([n,c])=>`<div class="bar"><span>${esc(n)}</span><i style="width:${Math.max(4,c/mxT*100)}%"></i><b>${num(c)}</b></div>`).join('')}</div></div>`;
+  }
+};
+function flags(u){
+  return(u.status!=='active'?`<span class="badge bad">${t('Suspended','مسدود')}</span> `:'')+(u.frozen?`<span class="badge warn">${t('Wallet frozen','کیف پول مسدود')}</span> `:'')+(!u.can.download?`<span class="badge warn">${t('No downloads','بدون دانلود')}</span> `:'')+(!u.can.submit?`<span class="badge warn">${t('No submissions','بدون ارسال')}</span>`:'');
+}
+function userRows(){
+  const q=state.adminUserQ.trim().toLowerCase();
+  const l=state.users.filter(u=>!q||(u.name+' '+(u.nameFa||'')+' '+u.email).toLowerCase().includes(q));
+  if(!l.length)return`<p class="muted pad">${t('No accounts match that search.','حسابی با این جستجو پیدا نشد.')}</p>`;
+  return`<table class="tbl"><thead><tr><th>${t('Account','حساب')}</th><th>${t('Plan','پلن')}</th><th class="r">${t('Credits','اعتبار')}</th><th>${t('Flags','وضعیت')}</th><th></th></tr></thead><tbody>${l.map(u=>`<tr><td><b>${esc(uname(u))}</b><div class="muted" style="font-size:.85rem">${ltr(u.email)}</div></td><td>${esc(pname(planOf(u)))}</td><td class="r">${num(u.balance)}</td><td>${flags(u)}</td><td class="r"><button class="btn btn-ghost btn-sm" data-act="userManage" data-id="${u.id}">${t('Manage','مدیریت')}</button></td></tr>`).join('')}</tbody></table>`;
+}
+function planForm(p){
+  const free=p.rank===0;
+  return`<form class="panel" data-form="plan" data-plan="${p.id}"><div class="panel-h"><h3>${esc(pname(p))}</h3>${free?`<span class="badge good">${t('Free tier','سطح رایگان')}</span>`:`<span class="badge">${t(`Tier ${p.rank}`,`سطح ${num(p.rank)}`)}</span>`}</div>
+    <div class="grid-2">${free?'':field('name',t('Name (English)','نام (انگلیسی)'),'text','required maxlength="20"',p.name)}${free?'':field('nameFa',t('Name (Persian)','نام (فارسی)'),'text','required maxlength="20" dir="rtl"',p.nameFa||'')}${free?'':field('price',t('Price in credits','قیمت به اعتبار'),'number','min="0" step="1" required',p.price)}${free?'':field('days',t('Length in days','مدت به روز'),'number','min="1" max="365" step="1" required',p.days)}
+    ${field('daily',t('Downloads per day','دانلود در روز'),'number','min="0" step="1" required',p.daily,t('0 means unlimited','۰ یعنی نامحدود'))}
+    <label class="field"><span>${t('Largest file size','بزرگ‌ترین اندازه فایل')}</span><select name="edge">${EDGES.map(e=>`<option value="${e}" ${e===p.edge?'selected':''}>${t(`${num(e)} px long edge`,`${num(e)} پیکسل ضلع بلندتر`)}</option>`).join('')}</select></label></div>
+    <div class="row" style="margin:16px 0;gap:22px"><label class="check"><input type="checkbox" name="watermark" ${p.watermark?'checked':''}> ${t('Add watermark','افزودن واترمارک')}</label>${free?'':`<label class="check"><input type="checkbox" name="priority" ${p.priority?'checked':''}> ${t('Priority review','بررسی اولویت‌دار')}</label><label class="check"><input type="checkbox" name="active" ${p.active?'checked':''}> ${t('Show on Plans page','نمایش در صفحه پلن‌ها')}</label>`}</div>
+    <button class="btn btn-primary btn-sm" type="submit">${t(`Save ${esc(pname(p))}`,`ذخیره ${esc(pname(p))}`)}</button></form>`;
+}
+
+/* ================= render ================= */
+function render(){
+  const r=document.documentElement;
+  r.lang=state.lang;r.dir=isFa()?'rtl':'ltr';
+  document.title=isFa()?'والپرکوپ — Wallperkop':'Wallperkop — wallpapers for every screen';
+  $('#app').innerHTML=state.route==='admin'?adminView():shell(views[state.route]());
+  save();
+}
+function refreshAll(){render();if(state.modal)renderModal(false);}
+function refreshGallery(){const g=$('#gallery');if(g)g.innerHTML=galleryInner();}
+
+/* ================= actions ================= */
+const A={
+  go(el){state.route=el.dataset.to;if(state.modal){state.modal=null;renderModal();}render();window.scrollTo(0,0);},
+  scrollGallery(){const g=$('#gallery');if(g)g.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});},
+  theme(){
+    const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme=dark?'light':'dark';savePrefs();
+  },
+  lang(){state.lang=isFa()?'en':'fa';savePrefs();refreshAll();},
+  auth(el){openModal({type:'auth',tab:el.dataset.tab});},
+  authTab(el){state.modal={type:'auth',tab:el.dataset.tab,note:state.modal.note};renderModal(true);},
+  logout(){act(()=>must(sb.auth.signOut()),t('Signed out.','از حساب خارج شدید.'));},
+  closeModal,
+  cat(el){state.filters.cat=el.dataset.cat;refreshGallery();},
+  clearFilters(){state.filters={q:'',cat:'All',orient:'any',sort:state.filters.sort};refreshGallery();},
+  openWp(el){openModal({type:'wp',id:el.dataset.id});},
+  plansFromModal(){state.modal=null;renderModal();state.route='plans';render();window.scrollTo(0,0);},
+  async download(el){
+    const w=wp(el.dataset.id),a=access(w);
+    if(!a.ok){toastRaw(a.why==='tier'?t(`Needs the ${tierName(w.minTier)} collection.`,`به مجموعه ${tierName(w.minTier)} نیاز دارد.`):whyMsg(a.why),'err');return;}
+    el.disabled=true;
+    await act(async()=>{
+      const info=await must(sb.rpc('request_download',{p_wallpaper:w.id}));
+      const blob=await must(sb.storage.from('originals').download(info.path));
+      const local=URL.createObjectURL(blob);
+      try{
+        const out=await renderFull(Object.assign({},w,{src:local}),Math.min(info.edge,w.nat),info.watermark);
+        const url=URL.createObjectURL(out.blob),link=document.createElement('a');
+        link.href=url;link.download=`${slug(w.title)||('wallpaper-'+w.id)}-${out.w}x${out.h}.png`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+      }finally{URL.revokeObjectURL(local);}
+    },t('Downloaded.','دانلود انجام شد.'));
+  },
+  buy(el){
+    if(!user()){openModal({type:'auth',tab:'login',note:t('Sign in to pay for a plan with your credits.','برای پرداخت هزینه پلن با اعتبارتان وارد شوید.')});return;}
+    openModal({type:'plan',id:el.dataset.id});
+  },
+  async confirmBuy(el){
+    const id=el.dataset.id;
+    if(await act(()=>must(sb.rpc('buy_plan',{p_plan:id})),t('Plan activated.','پلن فعال شد.')))closeAfter();
+  },
+  adminGo(el){state.adminSection=el.dataset.sec;render();window.scrollTo(0,0);},
+  adminOut(){state.route='home';act(()=>must(sb.auth.signOut()));},
+  approve(el){
+    const id=el.dataset.id,sel=$('#tier-'+id),tier=Number(sel?sel.value:0);
+    act(()=>must(sb.rpc('approve_wallpaper',{p_id:id,p_tier:tier})),t('Published.','منتشر شد.'));
+  },
+  rejectOpen(el){openModal({type:'reject',id:el.dataset.id});},
+  toggleHide(el){const w=wp(el.dataset.id);wpSet(w.id,{hidden:!w.hidden},t('Saved.','ذخیره شد.'));},
+  delAsk(el){const w=wp(el.dataset.id);openModal({type:'confirm',title:t(`Delete “${wtitle(w)}”?`,`حذف «${wtitle(w)}»؟`),body:t("It disappears from the site for good. Downloads already made aren't affected.",'این والپیپر برای همیشه از سایت حذف می‌شود. دانلودهای انجام‌شده تغییری نمی‌کنند.'),label:t('Delete wallpaper','حذف والپیپر'),danger:true,act:'delDo',id:w.id});},
+  async delDo(el){
+    const w=wp(el.dataset.id);closeAfter();
+    await act(async()=>{
+      await must(sb.from('wallpapers').delete().eq('id',w.id));
+      await must(sb.storage.from('originals').remove([w.filePath]));
+      await must(sb.storage.from('previews').remove([w.previewPath]));
+    },t('Wallpaper deleted.','والپیپر حذف شد.'));
+  },
+  userManage(el){openModal({type:'user',id:el.dataset.id});},
+  toggleFreeze(el){const u=uById(el.dataset.id);profileSet(u.id,{frozen:!u.frozen},t('Saved.','ذخیره شد.'));},
+  removePlan(el){profileSet(el.dataset.id,{plan_id:null,plan_expires:null},t('Plan removed.','پلن حذف شد.'));},
+  toggleSuspend(el){
+    const u=uById(el.dataset.id);
+    if(u.id===state.session)return toastRaw(t("You can't suspend yourself.",'نمی‌توانید حساب خودتان را مسدود کنید.'),'err');
+    profileSet(u.id,{status:u.status==='active'?'suspended':'active'},t('Saved.','ذخیره شد.'));
+  }
+};
+const FORMS={
+  async login(f){
+    const fd=new FormData(f);
+    const {error}=await sb.auth.signInWithPassword({email:String(fd.get('email')).trim(),password:String(fd.get('password'))});
+    if(error)return authErr(errText(error));
+    try{await reload();}catch(e){return authErr(errText(e));}
+    const u=user();
+    if(u&&u.status!=='active'){await sb.auth.signOut();await reload();return authErr(t('This account is suspended.','این حساب مسدود است.'));}
+    closeAfter();render();toastRaw(t('Signed in.','وارد شدید.'));
+  },
+  async register(f){
+    const fd=new FormData(f),name=String(fd.get('name')).trim();
+    if(name.length<2)return authErr(t('Enter your name.','نام خود را وارد کنید.'));
+    const {data,error}=await sb.auth.signUp({email:String(fd.get('email')).trim(),password:String(fd.get('password')),options:{data:{name}}});
+    if(error)return authErr(errText(error));
+    closeAfter();
+    if(!data.session)return toastRaw(t('Check your email to confirm your account.','برای تأیید حساب، ایمیل خود را بررسی کنید.'));
+    try{await reload();}catch(e){toastRaw(errText(e),'err');}
+    render();toastRaw(t('Welcome.','خوش آمدید.'));
+  },
+  async submit(f){
+    const u=user();if(!u||u.status!=='active'||!u.can.submit||!state.settings.submissionsOpen)return toastRaw(t('Submissions are not available for this account.','ارسال اثر برای این حساب ممکن نیست.'),'err');
+    const fd=new FormData(f),file=fd.get('file'),title=String(fd.get('title')).trim();
+    if(!file||!file.size)return toastRaw(t('Choose an image to upload.','یک تصویر برای بارگذاری انتخاب کنید.'),'err');
+    if(!/^image\/(png|jpe?g|webp)$/.test(file.type))return toastRaw(t('Use a PNG, JPG or WebP image.','از تصویر PNG، JPG یا WebP استفاده کنید.'),'err');
+    if(file.size>8*1024*1024)return toastRaw(t('That file is over 8 MB. Choose a smaller one.','حجم فایل بیشتر از ۸ مگابایت است. فایل کوچک‌تری انتخاب کنید.'),'err');
+    if(title.length<3)return toastRaw(t('Give the wallpaper a title of at least 3 characters.','برای والپیپر عنوانی دست‌کم ۳ نویسه‌ای بنویسید.'),'err');
+    try{
+      const src=await readImage(file);
+      const im=await imageSize(file,src);
+      const nat=Math.max(im.w,im.h),ratio=im.w/im.h;
+      if(nat<1280)return toastRaw(t('The image needs at least 1280 px on its long edge.','ضلع بلندتر تصویر باید دست‌کم ۱۲۸۰ پیکسل باشد.'),'err');
+      const orient=ratio>1.15?'landscape':ratio<.87?'portrait':'square';
+      const preview=await makePreview(file);
+      const base=`${u.id}/${Date.now()}-${uid('f')}`,path=`${base}.${file.type.split('/')[1]}`,pPath=`${base}.jpg`;
+      const row={author_id:u.id,title,cat:String(fd.get('cat')),orient,aspect:ratio,nat,tags:String(fd.get('tags')||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,5),file_path:path,preview_path:pPath};
+      toastRaw(t('Uploading…','در حال بارگذاری…'));
+      await act(async()=>{
+        await must(sb.storage.from('originals').upload(path,file,{contentType:file.type}));
+        await must(sb.storage.from('previews').upload(pPath,preview,{contentType:'image/jpeg'}));
+        await must(sb.from('wallpapers').insert(row));
+      },t('Sent for review.','برای بررسی ارسال شد.'));
+    }catch(e){toastRaw(t("We couldn't read that image. Try another file.",'خواندن این تصویر ممکن نشد. فایل دیگری امتحان کنید.'),'err');}
+  },
+  async reject(f){
+    const id=f.dataset.id,reason=String(new FormData(f).get('reason')).trim();
+    if(await wpSet(id,{status:'rejected',reason},t('Rejected.','رد شد.')))closeAfter();
+  },
+  async adminLogin(f){
+    const fd=new FormData(f);
+    const {error}=await sb.auth.signInWithPassword({email:String(fd.get('email')).trim(),password:String(fd.get('password'))});
+    if(error){state.adminError=errText(error);return render();}
+    try{await reload();state.adminError=state.admin?'':t('This account is not an admin.','این حساب دسترسی مدیر ندارد.');}
+    catch(e){state.adminError=errText(e);}
+    render();
+  },
+  adjust(f,e){
+    const u=uById(f.dataset.uid),kind=e.submitter&&e.submitter.dataset.kind,fd=new FormData(f),amt=Math.floor(Number(fd.get('amount'))),note=String(fd.get('note')||'').trim();
+    if(!(amt>0))return toastRaw(t('Enter an amount above zero.','مقداری بیشتر از صفر وارد کنید.'),'err');
+    if(!note)return toastRaw(t('Add a note so the ledger explains this change.','یک توضیح بنویسید تا دفتر تراکنش این تغییر را روشن کند.'),'err');
+    if(kind==='deduct'&&amt>u.balance)return toastRaw(t('That is more than the wallet holds.','این مقدار بیشتر از موجودی کیف پول است.'),'err');
+    
+    act(()=>must(sb.rpc('admin_adjust',{p_user:u.id,p_amount:kind==='deduct'?-amt:amt,p_note:note})),t('Wallet updated.','کیف پول به‌روز شد.'));
+  },
+  grantPlan(f){
+    const u=uById(f.dataset.uid),fd=new FormData(f),days=Math.floor(Number(fd.get('days')));
+    if(!(days>0))return toastRaw(t('Enter a number of days.','تعداد روز را وارد کنید.'),'err');
+    profileSet(u.id,{plan_id:String(fd.get('plan')),plan_expires:new Date(Date.now()+days*DAY).toISOString()},t('Plan assigned.','پلن اختصاص داده شد.'));
+  },
+  rules(f){
+    const fd=new FormData(f),a=Math.floor(Number(fd.get('signupBonus'))),b=Math.floor(Number(fd.get('approvalReward')));
+    if(!(a>=0)||!(b>=0))return toastRaw(t("Credit amounts can't be negative.",'مقدار اعتبار نمی‌تواند منفی باشد.'),'err');
+    act(()=>must(sb.from('settings').update({signup_bonus:a,approval_reward:b}).eq('id',true)),t('Credit rules saved.','قوانین اعتبار ذخیره شد.'));
+  },
+  plan(f){
+    const p=state.plans[f.dataset.plan],fd=new FormData(f),free=p.rank===0,daily=Math.floor(Number(fd.get('daily')));
+    if(!(daily>=0))return toastRaw(t("Downloads per day can't be negative.",'تعداد دانلود روزانه نمی‌تواند منفی باشد.'),'err');
+    const patch={daily,edge:Number(fd.get('edge')),watermark:fd.has('watermark')};
+    if(!free){
+      const name=String(fd.get('name')).trim(),nameFa=String(fd.get('nameFa')).trim(),price=Math.floor(Number(fd.get('price'))),days=Math.floor(Number(fd.get('days')));
+      if(!name||!nameFa)return toastRaw(t('Give the plan a name in both languages.','برای پلن به هر دو زبان نام بنویسید.'),'err');
+      if(!(price>=0))return toastRaw(t("Price can't be negative.",'قیمت نمی‌تواند منفی باشد.'),'err');
+      if(!(days>=1))return toastRaw(t('A plan must last at least one day.','هر پلن باید دست‌کم یک روز اعتبار داشته باشد.'),'err');
+      Object.assign(patch,{name,name_fa:nameFa,price,days,priority:fd.has('priority'),active:fd.has('active')});
+    }
+    act(()=>must(sb.from('plans').update(patch).eq('id',p.id)),t('Saved.','ذخیره شد.'));
+  }
+};
+function authErr(msg){state.modal.error=msg;renderModal(true);}
+const CHG={
+  orient(el){state.filters.orient=el.value;refreshGallery();},
+  sort(el){state.filters.sort=el.value;refreshGallery();},
+  preview(el){
+    const box=$('#preview'),f=el.files&&el.files[0];
+    if(f&&f.size<=8*1024*1024)readImage(f).catch(()=>{});
+    if(!f){box.textContent=t('Preview appears here','پیش‌نمایش اینجا نمایش داده می‌شود');return;}
+    const img=document.createElement('img');img.alt='';img.src=URL.createObjectURL(f);box.textContent='';box.appendChild(img);
+  },
+  wpTier(el){wpSet(el.dataset.id,{min_tier:Number(el.value)},t('Saved.','ذخیره شد.'));},
+  wpFilter(el){state.adminWpFilter=el.value;render();},
+  ledgerType(el){state.ledgerType=el.value;render();},
+  setting(el){const col={registrationOpen:'registration_open',submissionsOpen:'submissions_open'}[el.dataset.key];act(()=>must(sb.from('settings').update({[col]:el.checked}).eq('id',true)),t('Setting saved.','تنظیم ذخیره شد.'));},
+  can(el){profileSet(el.dataset.uid,{['can_'+el.dataset.key]:el.checked},t('Access updated.','دسترسی به‌روز شد.'));}
+};
+const INP={
+  q(el){state.filters.q=el.value;$('#grid').innerHTML=gridHTML();$('#count').textContent=countText();},
+  userQ(el){state.adminUserQ=el.value;$('#user-list').innerHTML=userRows();}
+};
+
+/* ================= events ================= */
+document.addEventListener('click',e=>{
+  if(e.target.classList&&e.target.classList.contains('scrim')){closeModal();return;}
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const fn=A[el.dataset.act];if(fn)fn(el,e);
+});
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('form[data-form]');if(!f)return;
+  e.preventDefault();const h=FORMS[f.dataset.form];if(h)h(f,e);
+});
+document.addEventListener('change',e=>{const el=e.target.closest('[data-chg]');if(el&&CHG[el.dataset.chg])CHG[el.dataset.chg](el,e);});
+document.addEventListener('input',e=>{const el=e.target.closest('[data-inp]');if(el&&INP[el.dataset.inp])INP[el.dataset.inp](el,e);});
+document.addEventListener('keydown',e=>{
+  if(!state.modal)return;
+  if(e.key==='Escape'){closeModal();return;}
+  if(e.key==='Tab'){
+    const d=$('.dialog');if(!d)return;
+    const f=[...d.querySelectorAll('button:not(:disabled),input:not([type=hidden]),select,textarea,a[href]')].filter(x=>x.offsetParent!==null);
+    if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===first||document.activeElement===d)){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+});
+
+/* ================= start ================= */
+(async function init(){
+  loadPrefs();
+  render();
+  if(!sb){toastRaw(t('Could not load the server library. Check your internet connection.','کتابخانه سرور بارگیری نشد. اتصال اینترنت را بررسی کنید.'),'err');return;}
+  try{await reload();render();}catch(e){toastRaw(errText(e),'err');}
+})();
+})();
+</script>
+</body>
+</html>
